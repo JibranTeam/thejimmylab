@@ -271,6 +271,57 @@ export default function ServicePage({ service }: { service: Service }) {
         </div>
       </section>
 
+      {service.tiers && service.tiers.length > 0 && (
+        <section className="relative py-20 bg-[#3A373E]/60 border-t border-white/5">
+          <div className="max-w-7xl mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55 }}
+              className="text-center max-w-2xl mx-auto mb-14"
+            >
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ff6b35]">Pricing</span>
+              <h2 className="font-['Syne'] text-3xl md:text-4xl font-bold text-white mt-3">What it costs</h2>
+              <p className="text-white/60 leading-relaxed mt-4">Three packages for this service. Pick the one that fits, and we quote the exact price for your scope before any work starts.</p>
+            </motion.div>
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {service.tiers.map((tier, i) => (
+                <motion.div
+                  key={tier.name}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: i * 0.06 }}
+                  className={
+                    "rounded-3xl border p-8 flex flex-col " +
+                    (tier.name === "Standard"
+                      ? "border-[#ff6b35] bg-[#ff6b35]/[0.08] shadow-[0_0_40px_rgba(255,107,53,0.18)]"
+                      : "border-white/10 bg-white/[0.04]")
+                  }
+                >
+                  {tier.name === "Standard" && (
+                    <span className="self-start text-[10px] font-bold tracking-[0.18em] uppercase bg-[#ff6b35] text-white px-3 py-1 rounded-full mb-5">Most popular</span>
+                  )}
+                  <h3 className="font-['Syne'] text-2xl font-bold text-white mb-1">{tier.name}</h3>
+                  <p className="mb-6">
+                    <span className="text-sm text-white/50">Starting from</span>
+                    <span className="block font-['Syne'] text-4xl font-bold text-white mt-1">{tier.price}</span>
+                  </p>
+                  <p className="text-white/60 text-[15px] leading-relaxed mb-8">{tier.desc}</p>
+                  <a href="/#connect" className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold mt-auto">
+                    Start with {tier.name} <ArrowRight className="w-4 h-4" />
+                  </a>
+                </motion.div>
+              ))}
+            </div>
+            <p className="text-center text-white/50 text-sm mt-10">
+              Larger or custom work is quoted individually. <a href="/pricing" className="text-white/70 underline hover:text-[#ff6b35] transition-colors">See all pricing</a>
+            </p>
+          </div>
+        </section>
+      )}
+
       <section id="faq" className="relative py-20 bg-[#3A373E]/60 border-t border-white/5">
         <div className="max-w-3xl mx-auto px-6">
           <motion.div
