@@ -60,39 +60,242 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 100);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 100);
+      // A mega menu must not stay open over the page while scrolling.
+      setOpenMenu(null);
+    };
+    const handleResize = () => setOpenMenu(null);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
-  const navItems = [
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  // Mega menu data (WebFX-style hover dropdowns, in the site's dark theme).
+  // Prices come from the services data, so a price can never differ from
+  // the service page it links to.
+  type MegaLink = { label: string; href: string; sub?: string; price?: string };
+  type MegaGroup = { heading: string; links: MegaLink[] };
+  type MegaFeatured = { eyebrow: string; title: string; text: string; cta: string; href: string; connect?: boolean };
+  type MegaMenuDef = { columns: MegaGroup[][]; featured: MegaFeatured };
+
+  const svcTitle = (slug: string) => getServiceBySlug(slug)?.title || slug;
+  const svcBase = (slug: string) => getServiceBySlug(slug)?.tiers?.[0]?.price || '';
+  const svcLink = (slug: string): MegaLink => ({ label: svcTitle(slug), href: '/services/' + slug });
+  const svcPrice = (slug: string): MegaLink => ({ label: svcTitle(slug), href: '/services/' + slug, price: 'from ' + svcBase(slug) });
+
+  const latestPosts = [...JOURNAL_POSTS].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, 3);
+  const latestIds = new Set(latestPosts.map((p) => p.id));
+  const featuredPosts = JOURNAL_POSTS.filter((p) => p.featured && !latestIds.has(p.id));
+  const locationLabel: Record<string, string> = { usa: 'USA', uk: 'UK', uae: 'UAE', australia: 'Australia', canada: 'Canada' };
+  const industryLabel: Record<string, string> = { saas: 'SaaS', 'ecommerce-fashion': 'Fashion e-commerce', restaurants: 'Restaurants' };
+
+  const megaMenus: Record<string, MegaMenuDef> = {
+    services: {
+      columns: [
+        [
+          { heading: 'Development', links: ['web-development', 'nextjs-development', 'react-website-redesign', 'mobile-development', 'threejs-3d-websites'].map(svcLink) },
+          { heading: 'Design', links: ['ui-ux-design', 'logo-design-branding', 'graphic-design-2d-3d'].map(svcLink) },
+        ],
+        [
+          { heading: 'AI and Automation', links: ['ai-solutions', 'ai-chatbot-integration', 'integration-automation'].map(svcLink) },
+          { heading: 'Growth and Support', links: ['seo-website-optimization', 'maintenance-support', 'consultation-training', 'website-redesign-migration', 'code-review-technical-audit'].map(svcLink) },
+        ],
+        [
+          { heading: 'Web Animation', links: ['GSAP Animation', 'Lottie Animation', 'Micro-Interactions', 'Framer Motion & Page Transitions', 'SVG Animation'].map((label) => ({ label, href: '/services/web-animation' })) },
+          { heading: 'E-Commerce', links: ['Shopify Development', 'Headless Commerce', 'Payments & Subscriptions', 'Conversion Optimization'].map((label) => ({ label, href: '/services/e-commerce' })) },
+        ],
+      ],
+      featured: { eyebrow: 'Not sure where to start?', title: 'Tell us about your project', text: 'We will point you to the right service and quote it plainly before any work starts.', cta: 'Start a Project', href: '#connect', connect: true },
+    },
+    pricing: {
+      columns: [
+        [
+          { heading: 'Development', links: ['web-development', 'nextjs-development', 'react-website-redesign', 'mobile-development', 'threejs-3d-websites'].map(svcPrice) },
+        ],
+        [
+          { heading: 'Design', links: ['ui-ux-design', 'logo-design-branding', 'graphic-design-2d-3d'].map(svcPrice) },
+          { heading: 'AI and Automation', links: ['ai-solutions', 'ai-chatbot-integration', 'integration-automation'].map(svcPrice) },
+        ],
+        [
+          { heading: 'Growth and Support', links: ['seo-website-optimization', 'maintenance-support', 'consultation-training', 'website-redesign-migration', 'code-review-technical-audit'].map(svcPrice) },
+          { heading: 'Web Animation', links: [svcPrice('web-animation')] },
+          { heading: 'E-Commerce', links: [svcPrice('e-commerce')] },
+        ],
+      ],
+      featured: { eyebrow: 'Website packages', title: 'Simple pricing, no surprises.', text: 'Basic from $1,500, Standard from $3,500, Premium from $8,000. Larger work quoted individually.', cta: 'See all pricing', href: '/pricing' },
+    },
+    about: {
+      columns: [
+        [
+          { heading: 'Studio', links: [
+            { label: 'Meet the team', href: '/team' },
+            { label: 'Our process', href: '#process' },
+            { label: 'Integrations', href: '/integrations' },
+          ] },
+        ],
+        [
+          { heading: 'Where we work', links: locations.map((l) => ({ label: locationLabel[l.slug] || l.slug, href: '/locations/' + l.slug })) },
+        ],
+        [
+          { heading: 'Industries', links: industries.map((t) => ({ label: industryLabel[t.slug] || t.slug, href: '/industries/' + t.slug })) },
+        ],
+      ],
+      featured: { eyebrow: 'One team, end to end', title: 'In-house, from first sketch to shipped product.', text: 'The same people carry your project all the way, no hand-offs, no outsourcing.', cta: 'Meet the team', href: '/team' },
+    },
+    work: {
+      columns: [
+        [
+          { heading: 'Selected work', links: [
+            { label: 'E-Commerce Platform', href: '/coming-soon', sub: 'Web Development' },
+            { label: 'SaaS Dashboard', href: '/coming-soon', sub: 'UI/UX Design' },
+            { label: 'Mobile Banking App', href: '/coming-soon', sub: 'Mobile Development' },
+            { label: 'Restaurant Website', href: '/coming-soon', sub: 'Web Design' },
+          ] },
+        ],
+        [
+          { heading: 'Integrations', links: [
+            { label: 'CRM and sales', href: '/integrations' },
+            { label: 'Payments', href: '/integrations' },
+            { label: 'Marketing', href: '/integrations' },
+            { label: 'Communication', href: '/integrations' },
+            { label: 'E-commerce', href: '/integrations' },
+            { label: 'Productivity', href: '/integrations' },
+            { label: 'AI', href: '/integrations' },
+          ] },
+        ],
+      ],
+      featured: { eyebrow: 'Have a project in mind?', title: 'See what we can build for you.', text: 'Tell us the idea, the scope and the deadline, and we will quote it plainly.', cta: 'Start a Project', href: '#connect', connect: true },
+    },
+    journal: {
+      columns: [
+        [
+          { heading: 'Latest', links: latestPosts.map((p) => ({ label: p.title, href: '/journal/' + p.id, sub: p.date + ' · ' + p.read })) },
+        ],
+        [
+          { heading: 'Featured', links: featuredPosts.map((p) => ({ label: p.title, href: '/journal/' + p.id, sub: p.date + ' · ' + p.read })) },
+        ],
+        [
+          { heading: 'Topics', links: ['Motion', 'Engineering', 'AI', 'Performance', 'Interactive', 'Guides'].map((c) => ({ label: c, href: '#journal' })) },
+        ],
+      ],
+      featured: { eyebrow: 'From the journal', title: 'Practical notes on design, engineering, AI and performance.', text: 'Short, honest writing from the work we do every day.', cta: 'Read the journal', href: '#journal' },
+    },
+    modes: {
+      columns: [
+        [
+          { heading: 'Design & Build', links: [
+            { label: 'DESIGN', href: '/services/ui-ux-design', sub: 'Interface & Brand Systems' },
+            { label: 'BUILD', href: '/services/web-development', sub: 'Engineering & Development' },
+          ] },
+        ],
+        [
+          { heading: 'Learn & Advise', links: [
+            { label: '1 ON 1', href: '/services/consultation-training', sub: 'Technology & Project Consultancy' },
+            { label: 'LEARN', href: '/services/consultation-training', sub: 'Web Development & Tech Training' },
+          ] },
+        ],
+      ],
+      featured: { eyebrow: 'Four ways to work with us', title: 'From a full build to a single hour of guidance.', text: 'Pick the mode that fits your project, your team and your timeline.', cta: 'See modes', href: '#modes' },
+    },
+  };
+
+  const navItems: { name: string; href: string; menu?: string }[] = [
     { name: 'Home', href: '#home' },
-    { name: 'Modes', href: '#modes' },
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Work', href: '#portfolio' },
+    { name: 'Modes', href: '#modes', menu: 'modes' },
+    { name: 'About', href: '#about', menu: 'about' },
+    { name: 'Services', href: '#services', menu: 'services' },
+    { name: 'Pricing', href: '/pricing', menu: 'pricing' },
+    { name: 'Work', href: '#portfolio', menu: 'work' },
     { name: 'Process', href: '#process' },
-    { name: 'Journal', href: '#journal' },
+    { name: 'Journal', href: '#journal', menu: 'journal' },
   ];
+  const activeMenu = openMenu ? megaMenus[openMenu] : null;
   return (
-    <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-500', scrolled ? 'bg-[#3A373E]/40 backdrop-blur-xl py-3 shadow-lg' : 'bg-transparent py-6')}>
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-3 group">
+    <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-500', scrolled ? 'bg-[#3A373E]/40 backdrop-blur-xl py-3 shadow-lg' : 'bg-transparent py-6')} onMouseLeave={() => setOpenMenu(null)}>
+      <div className="max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-3 group shrink-0">
           <svg viewBox="0 0 40 36" className="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
             <path d="M20 3 L37 33 H3 Z" stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
             <path d="M20 12 L29 28 H11 Z" stroke="#ffffff" strokeWidth="1.3" strokeLinejoin="round" opacity="0.65" />
           </svg>
           <span className="text-[14px] font-medium tracking-[0.22em] text-white whitespace-nowrap">THE&nbsp;JIMMY&nbsp;LAB</span>
         </a>
-        <div className="hidden md:flex items-center gap-9">
-          {navItems.map((item) => (
-            <a key={item.name} href={item.href} className="text-[15px] text-white/75 hover:text-white transition-colors">{item.name}</a>
-          ))}
-          <a href="#connect" onClick={(e) => { e.preventDefault(); goToConnect(); }} className="btn-primary">Start Project <ArrowUpRight className="w-3.5 h-3.5" /></a>
-          <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="btn-fiverr justify-center px-[1.6rem] py-[0.85rem] text-[0.78rem] tracking-[0.06em]"><span>Hire on Fiverr</span> <ArrowUpRight className="w-3.5 h-3.5" /></a>
+        <div className="hidden md:flex items-center gap-6 2xl:gap-9">
+          {navItems.map((item) => {
+            const isOpenMenu = openMenu === item.menu;
+            return (
+              <a
+                key={item.name}
+                href={item.href}
+                onMouseEnter={() => setOpenMenu(item.menu || null)}
+                onClick={() => setOpenMenu(null)}
+                aria-haspopup={item.menu ? 'true' : undefined}
+                aria-expanded={item.menu ? isOpenMenu : undefined}
+                className={cn('text-[15px] transition-colors', isOpenMenu ? 'text-white' : 'text-white/75 hover:text-white')}
+              >
+                {item.name}
+              </a>
+            );
+          })}
+          <a href="#connect" onMouseEnter={() => setOpenMenu(null)} onClick={(e) => { e.preventDefault(); setOpenMenu(null); goToConnect(); }} className="btn-primary whitespace-nowrap shrink-0">Start Project <ArrowUpRight className="w-3.5 h-3.5" /></a>
+          <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" onMouseEnter={() => setOpenMenu(null)} className="btn-fiverr justify-center whitespace-nowrap shrink-0 px-[1.6rem] py-[0.85rem] text-[0.78rem] tracking-[0.06em]"><span>Hire on Fiverr</span> <ArrowUpRight className="w-3.5 h-3.5" /></a>
         </div>
         <button className="md:hidden text-white p-2" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen}>{isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}</button>
       </div>
+      {/* Mega menu panel (desktop, hover) */}
+      <AnimatePresence>
+        {activeMenu && (
+          <motion.div
+            key="mega-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="absolute top-full left-0 right-0 hidden md:block"
+          >
+            <div className="bg-[#0d0d12]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
+              <div className="max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14 py-8 grid gap-5" style={{ gridTemplateColumns: `repeat(${activeMenu.columns.length + 1}, minmax(0, 1fr))` }}>
+                {activeMenu.columns.map((col, ci) => (
+                  <div key={ci} className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
+                    {col.map((group) => (
+                      <div key={group.heading} className="mb-5 last:mb-0">
+                        <div className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/45 mb-2.5">{group.heading}</div>
+                        <div className="space-y-0.5">
+                          {group.links.map((link) => (
+                            <a key={link.label} href={link.href} onClick={() => setOpenMenu(null)} className="group flex items-baseline gap-2 py-1.5 text-[14px] leading-snug text-white/75 hover:text-[#ff6b35] transition-colors">
+                              <span className="flex-1">
+                                {link.label}
+                                {link.sub && <span className="block text-[12px] text-white/40 group-hover:text-white/55 transition-colors">{link.sub}</span>}
+                              </span>
+                              {link.price && <span className="text-[12px] text-white/45 whitespace-nowrap">{link.price}</span>}
+                              <span aria-hidden="true" className="text-[#ff6b35] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all">→</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+                <div className="rounded-2xl border border-[#ff6b35]/30 bg-[#ff6b35]/[0.08] p-6 flex flex-col">
+                  <div className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#ff6b35] mb-3">{activeMenu.featured.eyebrow}</div>
+                  <div className="font-['Syne'] text-[20px] leading-snug font-bold text-white mb-2">{activeMenu.featured.title}</div>
+                  <p className="text-[13px] leading-relaxed text-white/60 mb-5">{activeMenu.featured.text}</p>
+                  {activeMenu.featured.connect ? (
+                    <a href="#connect" onClick={(e) => { e.preventDefault(); setOpenMenu(null); goToConnect(); }} className="btn-primary mt-auto self-start">{activeMenu.featured.cta} <ArrowUpRight className="w-3.5 h-3.5" /></a>
+                  ) : (
+                    <a href={activeMenu.featured.href} onClick={() => setOpenMenu(null)} className="btn-primary mt-auto self-start">{activeMenu.featured.cta} <ArrowUpRight className="w-3.5 h-3.5" /></a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {isOpen && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="md:hidden bg-[#3A373E] border-t border-white/10">
