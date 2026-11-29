@@ -227,10 +227,9 @@ const Navigation = () => {
                 onClick={() => setOpenMenu(null)}
                 aria-haspopup={item.menu ? 'true' : undefined}
                 aria-expanded={item.menu ? isOpenMenu : undefined}
-                className={cn('flex items-center gap-1.5 text-[15px] transition-colors', isOpenMenu ? 'text-white' : 'text-white/75 hover:text-white')}
+                className={cn('text-[15px] transition-colors', isOpenMenu ? 'text-white' : 'text-white/75 hover:text-white')}
               >
                 {item.name}
-                {item.menu && <ChevronDown className={cn('w-3.5 h-3.5 transition-transform duration-300', isOpenMenu && 'rotate-180')} />}
               </a>
             );
           })}
