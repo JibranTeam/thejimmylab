@@ -304,11 +304,18 @@ export default function ServicePage({ service }: { service: Service }) {
                     <span className="self-start text-[10px] font-bold tracking-[0.18em] uppercase bg-[#ff6b35] text-white px-3 py-1 rounded-full mb-5">Most popular</span>
                   )}
                   <h3 className="font-['Syne'] text-2xl font-bold text-white mb-1">{tier.name}</h3>
+                  <p className="text-white/60 leading-relaxed text-sm mb-6">{tier.desc}</p>
                   <p className="mb-6">
                     <span className="text-sm text-white/50">Starting from</span>
                     <span className="block font-['Syne'] text-4xl font-bold text-white mt-1">{tier.price}</span>
                   </p>
-                  <p className="text-white/60 text-[15px] leading-relaxed mb-8">{tier.desc}</p>
+                  <ul className="space-y-3 mb-8">
+                    {tier.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-white/75 leading-relaxed">
+                        <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#ff6b35]" /> {feature}
+                      </li>
+                    ))}
+                  </ul>
                   <a href="/#connect" className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold mt-auto">
                     Start with {tier.name} <ArrowRight className="w-4 h-4" />
                   </a>
