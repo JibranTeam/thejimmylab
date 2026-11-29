@@ -316,7 +316,7 @@ export default function ServicePage({ service }: { service: Service }) {
               ))}
             </div>
             <p className="text-center text-white/50 text-sm mt-10">
-              Larger or custom work is quoted individually. <a href="/pricing" className="text-white/70 underline hover:text-[#ff6b35] transition-colors">See all pricing</a>
+              Larger or custom work is quoted individually. <a href={`/pricing#pricing-${service.slug}`} className="text-white/70 underline hover:text-[#ff6b35] transition-colors">See all pricing</a>
             </p>
           </div>
         </section>
