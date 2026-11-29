@@ -264,7 +264,7 @@ A: Yes, fixes can be quoted as a follow-up project, or your team can work from t
 Next.js websites and web apps, fast, server-rendered and built to scale from day one.
 
 Q: How much does a Next.js website cost?
-A: It depends on scope, pages, design, integrations and content. We price per project with a custom quote, so you pay for what you actually need and nothing you do not. Tell us the scope and we will quote it plainly.
+A: It depends on scope, pages, design, integrations and content. Our packages start from $1,500 for Basic, $3,500 for Standard and $8,000 for Premium, and larger or custom work is quoted individually. Tell us the scope and we will quote it plainly.
 
 Q: Do you work with startups in the USA and UK?
 A: Yes, we build Next.js websites for businesses in the USA and UK, from startups to established companies, as an in-house team with daily overlap and a one-hour average response time.
@@ -322,7 +322,7 @@ Q: What hours do you work with US clients?
 A: Our working day overlaps with US mornings and midday. Your morning is our evening, so calls happen in your morning and progress lands in your inbox overnight.
 
 Q: How much does a website cost for a US business?
-A: It depends on scope, pages, design, integrations and content. We price per project with a custom quote, so you pay for what you actually need. Tell us the scope and we will quote it plainly.
+A: It depends on scope, pages, design, integrations and content. Our packages start from $1,500 for Basic, $3,500 for Standard and $8,000 for Premium, and larger or custom work is quoted individually. Tell us the scope and we will quote it plainly.
 
 
 ### Bespoke Web Development for UK Businesses
