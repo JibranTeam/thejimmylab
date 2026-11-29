@@ -34,6 +34,7 @@ const TopicPage = lazyRetry(() => import('./pages/TopicPage'));
 const PrivacyPage = lazyRetry(() => import('./pages/PrivacyPage'));
 const TermsPage = lazyRetry(() => import('./pages/TermsPage'));
 const IntegrationsPage = lazyRetry(() => import('./pages/IntegrationsPage'));
+const PricingPage = lazyRetry(() => import('./pages/PricingPage'));
 import { PageTransition } from './components/PageTransition';
 import { CornerTicks } from './components/CornerTicks';
 import { services as serviceData, getServiceBySlug } from './data/services';
@@ -68,6 +69,7 @@ const Navigation = () => {
     { name: 'Modes', href: '#modes' },
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
+    { name: 'Pricing', href: '/pricing' },
     { name: 'Work', href: '#portfolio' },
     { name: 'Process', href: '#process' },
     { name: 'Journal', href: '#journal' },
@@ -1318,6 +1320,7 @@ const Footer = () => (
               { name: 'Home', href: '#home' },
               { name: 'About', href: '#about' },
               { name: 'Services', href: '#services' },
+              { name: 'Pricing', href: '/pricing' },
               { name: 'Integrations', href: '/integrations' },
               { name: 'Work', href: '#portfolio' },
               { name: 'Process', href: '#process' },
@@ -1468,6 +1471,7 @@ function App() {
       void import('./pages/PrivacyPage');
       void import('./pages/TermsPage');
       void import('./pages/IntegrationsPage');
+      void import('./pages/PricingPage');
     };
     const t = window.setTimeout(warm, 300);
     return () => window.clearTimeout(t);
@@ -1769,13 +1773,14 @@ function App() {
   const isPrivacyPage = route === '/privacy';
   const isTermsPage = route === '/terms';
   const isIntegrationsPage = route === '/integrations';
-  const isNotFound = route !== '/' && !service && !journalPost && !isTeamPage && !location && !industry && !isPrivacyPage && !isTermsPage && !isIntegrationsPage;
+  const isPricingPage = route === '/pricing';
+  const isNotFound = route !== '/' && !service && !journalPost && !isTeamPage && !location && !industry && !isPrivacyPage && !isTermsPage && !isIntegrationsPage && !isPricingPage;
   // Per-page title + canonical + description + structured data.
   useEffect(() => {
-    document.title = service ? (service.seoTitle || service.title + ' Services | THE JIMMY LAB') : journalPost ? journalPost.title + ' | THE JIMMY LAB' : topic ? topic.title + ' | THE JIMMY LAB' : isTeamPage ? 'Our Web Development & Design Team | THE JIMMY LAB' : isComingSoonPage ? 'Coming Soon | THE JIMMY LAB' : isPrivacyPage ? 'Privacy Policy | THE JIMMY LAB' : isTermsPage ? 'Terms of Service | THE JIMMY LAB' : isIntegrationsPage ? 'Integrations | THE JIMMY LAB' : isNotFound ? 'Page Not Found | THE JIMMY LAB' : 'THE JIMMY LAB - Web Development & Design Agency';
+    document.title = service ? (service.seoTitle || service.title + ' Services | THE JIMMY LAB') : journalPost ? journalPost.title + ' | THE JIMMY LAB' : topic ? topic.title + ' | THE JIMMY LAB' : isTeamPage ? 'Our Web Development & Design Team | THE JIMMY LAB' : isComingSoonPage ? 'Coming Soon | THE JIMMY LAB' : isPrivacyPage ? 'Privacy Policy | THE JIMMY LAB' : isTermsPage ? 'Terms of Service | THE JIMMY LAB' : isIntegrationsPage ? 'Integrations | THE JIMMY LAB' : isPricingPage ? 'Website Pricing from $1,500 | THE JIMMY LAB' : isNotFound ? 'Page Not Found | THE JIMMY LAB' : 'THE JIMMY LAB - Web Development & Design Agency';
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', 'https://thejimmylab.vercel.app' + (route === '/' ? '/' : route));
-    const description = service ? (service.seoDescription || service.tagline + ' | THE JIMMY LAB - an in-house web development and design studio, serving clients in the USA, UK, Europe and the Gulf.') : journalPost ? journalPost.excerpt : topic ? topic.description : isTeamPage ? 'Meet the team behind THE JIMMY LAB, six operators covering design, engineering, SEO and automation, serving clients in the USA, UK, Europe and the Gulf.' : isComingSoonPage ? 'This section of THE JIMMY LAB is coming soon.' : isPrivacyPage ? 'Privacy Policy for THE JIMMY LAB: what information this website collects and how it is used.' : isTermsPage ? 'Terms of Service for THE JIMMY LAB: the terms for working with the studio and using this website.' : isIntegrationsPage ? 'Integrations by THE JIMMY LAB: CRMs, payments, marketing, AI and the tools your business already runs on, connected to your website and apps.' : isNotFound ? 'This page does not exist on THE JIMMY LAB.' : 'In-house web development and design studio, building websites, web apps and mobile apps for clients in the USA, UK, Europe and the Gulf. Founded in 2013.';
+    const description = service ? (service.seoDescription || service.tagline + ' | THE JIMMY LAB - an in-house web development and design studio, serving clients in the USA, UK, Europe and the Gulf.') : journalPost ? journalPost.excerpt : topic ? topic.description : isTeamPage ? 'Meet the team behind THE JIMMY LAB, six operators covering design, engineering, SEO and automation, serving clients in the USA, UK, Europe and the Gulf.' : isComingSoonPage ? 'This section of THE JIMMY LAB is coming soon.' : isPrivacyPage ? 'Privacy Policy for THE JIMMY LAB: what information this website collects and how it is used.' : isTermsPage ? 'Terms of Service for THE JIMMY LAB: the terms for working with the studio and using this website.' : isIntegrationsPage ? 'Integrations by THE JIMMY LAB: CRMs, payments, marketing, AI and the tools your business already runs on, connected to your website and apps.' : isPricingPage ? 'Website pricing from $1,500: Basic, Standard and Premium packages, plus starting prices for logo, AI, e-commerce, animation and monthly care. Larger projects quoted individually.' : isNotFound ? 'This page does not exist on THE JIMMY LAB.' : 'In-house web development and design studio, building websites, web apps and mobile apps for clients in the USA, UK, Europe and the Gulf. Founded in 2013.';
     const robotsMeta = document.querySelector('meta[name="robots"]');
     if (isComingSoonPage) { if (!robotsMeta) { const m = document.createElement('meta'); m.setAttribute('name', 'robots'); m.setAttribute('content', 'noindex'); document.head.appendChild(m); } else robotsMeta.setAttribute('content', 'noindex'); } else if (robotsMeta) robotsMeta.remove();
     const meta = document.querySelector('meta[name="description"]');
@@ -1853,14 +1858,14 @@ function App() {
     if (g) g('event', 'page_view', { page_path: route });
   }, [route]);
 
-  const routeKey = service ? 'service-' + service.slug : journalPost ? 'journal-' + journalPost.id : topic ? 'topic-' + topic.kind + '-' + topic.slug : isTeamPage ? 'team' : isPrivacyPage ? 'privacy' : isTermsPage ? 'terms' : isIntegrationsPage ? 'integrations' : isComingSoonPage ? 'comingsoon' : isNotFound ? 'notfound' : 'home';
+  const routeKey = service ? 'service-' + service.slug : journalPost ? 'journal-' + journalPost.id : topic ? 'topic-' + topic.kind + '-' + topic.slug : isTeamPage ? 'team' : isPrivacyPage ? 'privacy' : isTermsPage ? 'terms' : isIntegrationsPage ? 'integrations' : isPricingPage ? 'pricing' : isComingSoonPage ? 'comingsoon' : isNotFound ? 'notfound' : 'home';
   return (
     <>
       <ComingSoonToast />
       <Analytics />
       <AnimatePresence mode="popLayout">
         <PageTransition key={routeKey}>
-          {service ? <Suspense fallback={<PageFallback />}><ServicePage service={service} /></Suspense> : journalPost ? <Suspense fallback={<PageFallback />}><JournalPostPage post={journalPost} /></Suspense> : topic ? <Suspense fallback={<PageFallback />}><TopicPage topic={topic} /></Suspense> : isTeamPage ? <Suspense fallback={<PageFallback />}><TeamPage /></Suspense> : isPrivacyPage ? <Suspense fallback={<PageFallback />}><PrivacyPage /></Suspense> : isTermsPage ? <Suspense fallback={<PageFallback />}><TermsPage /></Suspense> : isIntegrationsPage ? <Suspense fallback={<PageFallback />}><IntegrationsPage /></Suspense> : isComingSoonPage ? <Suspense fallback={<PageFallback />}><ComingSoonPage /></Suspense> : isNotFound ? <NotFoundPage /> : <HomePage />}
+          {service ? <Suspense fallback={<PageFallback />}><ServicePage service={service} /></Suspense> : journalPost ? <Suspense fallback={<PageFallback />}><JournalPostPage post={journalPost} /></Suspense> : topic ? <Suspense fallback={<PageFallback />}><TopicPage topic={topic} /></Suspense> : isTeamPage ? <Suspense fallback={<PageFallback />}><TeamPage /></Suspense> : isPrivacyPage ? <Suspense fallback={<PageFallback />}><PrivacyPage /></Suspense> : isTermsPage ? <Suspense fallback={<PageFallback />}><TermsPage /></Suspense> : isIntegrationsPage ? <Suspense fallback={<PageFallback />}><IntegrationsPage /></Suspense> : isPricingPage ? <Suspense fallback={<PageFallback />}><PricingPage /></Suspense> : isComingSoonPage ? <Suspense fallback={<PageFallback />}><ComingSoonPage /></Suspense> : isNotFound ? <NotFoundPage /> : <HomePage />}
         </PageTransition>
       </AnimatePresence>
     </>

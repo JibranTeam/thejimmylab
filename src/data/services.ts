@@ -36,6 +36,7 @@ export interface Service {
   stats: { value: string; label: string }[];
   faq: { q: string; a: string }[];
   included?: { title: string; desc: string; link?: string }[];
+  tiers?: { name: string; price: string; desc: string }[];
 }
 
 export const services: Service[] = [
@@ -43,8 +44,14 @@ export const services: Service[] = [
     slug: "web-development",
     icon: Code2,
     title: "Web Development",
-    seoDescription: "Fast, secure and scalable web applications built around your business. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "Custom Web Development Services | THE JIMMY LAB",
+    seoDescription: "Custom web development services for startups and SaaS: fast, secure and scalable web applications built around your business. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Production-grade websites and web applications engineered to scale from day one.",
+    tiers: [
+      { name: "Basic", price: "$1,500", desc: "Landing page or small site, up to 5 pages" },
+      { name: "Standard", price: "$3,500", desc: "Business website, up to 15 pages, CMS included" },
+      { name: "Premium", price: "$8,000", desc: "Custom web app, unlimited pages and features" },
+    ],
     color: "#ff6b35",
     tagline: "Fast, secure and scalable web applications built around your business.",
     included: [
@@ -85,8 +92,14 @@ export const services: Service[] = [
     slug: "ui-ux-design",
     icon: Palette,
     title: "UI/UX Design",
-    seoDescription: "Interfaces that feel effortless, designed from research, not guesswork. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "UI/UX Design Services for SaaS & Startups | THE JIMMY LAB",
+    seoDescription: "UI/UX design services for SaaS and startups: interfaces that feel effortless, designed from research, not guesswork. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Pixel-perfect interfaces and design systems crafted around real user behaviour.",
+    tiers: [
+      { name: "Basic", price: "$800", desc: "Key screens designed, up to 5 screens" },
+      { name: "Standard", price: "$2,000", desc: "Full product UX, up to 15 screens, prototype included" },
+      { name: "Premium", price: "$4,000", desc: "Complete design system, research and testing included" },
+    ],
     color: "#a855f7",
     tagline: "Interfaces that feel effortless, designed from research, not guesswork.",
     overview: [
@@ -123,8 +136,13 @@ export const services: Service[] = [
     icon: Smartphone,
     title: "Mobile Development",
     seoTitle: "Mobile App Development Services | THE JIMMY LAB",
-    seoDescription: "Mobile experiences that feel native, ship fast and scale with your users. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoDescription: "Mobile app development services: cross-platform apps that feel native, ship fast and scale with your users. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Native-quality mobile apps for iOS and Android built with modern cross-platform tooling.",
+    tiers: [
+      { name: "Basic", price: "$2,500", desc: "Single-platform app, core features" },
+      { name: "Standard", price: "$6,000", desc: "Cross-platform app, iOS and Android, analytics included" },
+      { name: "Premium", price: "$12,000", desc: "Full-featured app, backend, push and store submission" },
+    ],
     color: "#3b82f6",
     tagline: "Mobile experiences that feel native, ship fast and scale with your users.",
     overview: [
@@ -161,8 +179,13 @@ export const services: Service[] = [
     icon: ShoppingBag,
     title: "E-Commerce",
     seoTitle: "E-Commerce Website Development | THE JIMMY LAB",
-    seoDescription: "Storefronts built to convert, fast, flexible and beautiful at every step. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoDescription: "E-commerce website development: Shopify and headless storefronts built to convert, fast, flexible and beautiful at every step. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "High-converting storefronts and headless commerce builds that turn browsers into buyers.",
+    tiers: [
+      { name: "Basic", price: "$2,000", desc: "Shopify store, up to 20 products, payments set up" },
+      { name: "Standard", price: "$5,000", desc: "Headless storefront, up to 100 products, subscriptions" },
+      { name: "Premium", price: "$10,000", desc: "Custom e-commerce platform, unlimited products, integrations" },
+    ],
     color: "#00d4aa",
     tagline: "Storefronts built to convert, fast, flexible and beautiful at every step.",
     overview: [
@@ -198,9 +221,14 @@ export const services: Service[] = [
     slug: "ai-solutions",
     icon: Sparkles,
     title: "AI Solutions",
-    seoTitle: "AI Development Services | THE JIMMY LAB",
-    seoDescription: "Turn your data and workflows into intelligent, automated products. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "AI Development Services & Custom AI Agents | THE JIMMY LAB",
+    seoDescription: "AI development services: turn your data and workflows into intelligent, automated products with LLM integration and custom agents. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "AI-powered products, automations and copilots that put intelligence to work for your business.",
+    tiers: [
+      { name: "Basic", price: "$2,500", desc: "One AI workflow or assistant, grounded in your data" },
+      { name: "Standard", price: "$6,000", desc: "Custom AI agents across two workflows, with monitoring" },
+      { name: "Premium", price: "$12,000", desc: "Full AI platform, multiple agents, RAG and integrations" },
+    ],
     color: "#ffd700",
     tagline: "Turn your data and workflows into intelligent, automated products.",
     overview: [
@@ -236,8 +264,14 @@ export const services: Service[] = [
     slug: "web-animation",
     icon: Wand2,
     title: "Web Animation",
-    seoDescription: "Motion that guides, delights and sets your brand apart. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "Web Animation & Motion Design Agency | THE JIMMY LAB",
+    seoDescription: "Web animation and motion design: GSAP, Lottie and Three.js motion that guides, delights and sets your brand apart. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Scroll-driven, 2D & 3D motion that makes interfaces feel alive and unforgettable.",
+    tiers: [
+      { name: "Basic", price: "$400", desc: "Micro-interactions and one hero animation" },
+      { name: "Standard", price: "$1,200", desc: "Scroll scenes and page transitions, GSAP or Lottie" },
+      { name: "Premium", price: "$2,500", desc: "Full motion system, 3D scenes and page transitions" },
+    ],
     color: "#ec4899",
     tagline: "Motion that guides, delights and sets your brand apart.",
     included: [
@@ -280,8 +314,14 @@ export const services: Service[] = [
     slug: "logo-design-branding",
     icon: PenTool,
     title: "Logo Design & Branding",
-    seoDescription: "A mark people remember, and a brand system that holds up everywhere it lands. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "Logo Design & Branding Services | THE JIMMY LAB",
+    seoDescription: "Logo design and branding services: a mark people remember, and a brand system that holds up everywhere it lands. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Distinctive logos and complete brand systems that make you instantly recognisable everywhere.",
+    tiers: [
+      { name: "Basic", price: "$150", desc: "Logo only, two concepts, one revision round" },
+      { name: "Standard", price: "$500", desc: "Logo suite and brand kit, colours and typography" },
+      { name: "Premium", price: "$1,500", desc: "Full brand identity, guidelines and launch assets" },
+    ],
     color: "#f472b6",
     tagline: "A mark people remember, and a brand system that holds up everywhere it lands.",
     overview: [
@@ -317,8 +357,14 @@ export const services: Service[] = [
     slug: "graphic-design-2d-3d",
     icon: Boxes,
     title: "2D/3D Graphic Design",
-    seoDescription: "Custom 2D illustration and 3D renders, no stock clichés, ever. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "2D & 3D Graphic Design Services | THE JIMMY LAB",
+    seoDescription: "2D and 3D graphic design services: custom illustration and 3D renders, no stock clichés, ever. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Illustration, motion graphics and 3D visuals that give your product a visual language of its own.",
+    tiers: [
+      { name: "Basic", price: "$300", desc: "One illustration or 3D render" },
+      { name: "Standard", price: "$1,000", desc: "Illustration set or product renders, up to 5 assets" },
+      { name: "Premium", price: "$2,500", desc: "Full visual set, characters, environments and motion" },
+    ],
     color: "#22d3ee",
     tagline: "Custom 2D illustration and 3D renders, no stock clichés, ever.",
     overview: [
@@ -355,8 +401,13 @@ export const services: Service[] = [
     icon: GraduationCap,
     title: "1:1 Consultation & Training",
     seoTitle: "Technology Consulting & 1:1 Training | THE JIMMY LAB",
-    seoDescription: "Senior expertise on tap, unblock your team without hiring for it. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoDescription: "Technology consulting and 1:1 training: senior expertise on tap, unblock your team without hiring for it. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Focused 1-on-1 guidance, code reviews and hands-on training for teams and individuals.",
+    tiers: [
+      { name: "Basic", price: "$75/hour", desc: "One-off advice session, 1 hour" },
+      { name: "Standard", price: "$100/hour", desc: "Recurring sessions, roadmap and code review" },
+      { name: "Premium", price: "$150/hour", desc: "Dedicated advisory, team training and audits" },
+    ],
     color: "#a3e635",
     tagline: "Senior expertise on tap, unblock your team without hiring for it.",
     overview: [
@@ -392,8 +443,14 @@ export const services: Service[] = [
     slug: "seo-website-optimization",
     icon: Search,
     title: "SEO & Website Optimization",
-    seoDescription: "Get found on Google, load fast everywhere, and turn search traffic into enquiries. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "SEO & Website Optimization Services | THE JIMMY LAB",
+    seoDescription: "SEO and website optimization services: get found on Google, load fast everywhere, and turn search traffic into enquiries. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Higher rankings, faster pages and more organic traffic, technical SEO and performance work that compounds over time.",
+    tiers: [
+      { name: "Basic", price: "$500", desc: "Technical audit and top fixes" },
+      { name: "Standard", price: "$1,200", desc: "Full on-page optimization, titles, speed and schema" },
+      { name: "Premium", price: "$2,000", desc: "Ongoing optimization, content plan and reporting" },
+    ],
     color: "#ef4444",
     tagline: "Get found on Google, load fast everywhere, and turn search traffic into enquiries.",
     overview: [
@@ -430,8 +487,13 @@ export const services: Service[] = [
     icon: ShieldCheck,
     title: "Maintenance & Support",
     seoTitle: "Website Maintenance & Support Services | THE JIMMY LAB",
-    seoDescription: "Never worry about updates, downtime or broken pages again. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoDescription: "Website maintenance and support services: never worry about updates, downtime or broken pages again. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Your site stays fast, secure and up to date, updates, monitoring, backups and fixes handled for you.",
+    tiers: [
+      { name: "Basic", price: "$99/month", desc: "Updates, backups and uptime monitoring" },
+      { name: "Standard", price: "$199/month", desc: "Everything in Basic, plus small fixes and security" },
+      { name: "Premium", price: "$399/month", desc: "Everything in Standard, plus priority support and reports" },
+    ],
     color: "#0ea5e9",
     tagline: "Never worry about updates, downtime or broken pages again.",
     overview: [
@@ -467,8 +529,14 @@ export const services: Service[] = [
     slug: "integration-automation",
     icon: Workflow,
     title: "Integration & Automation",
-    seoDescription: "Less copy-paste, fewer dropped leads, more time for real work. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "Integration & Automation Services | THE JIMMY LAB",
+    seoDescription: "Integration and automation services: less copy-paste, fewer dropped leads, more time for real work. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Connect your tools and automate the busywork, CRMs, forms, payments and workflows that run themselves.",
+    tiers: [
+      { name: "Basic", price: "$800", desc: "One tool connected, CRM or payments" },
+      { name: "Standard", price: "$2,000", desc: "Three tools connected, automated workflows" },
+      { name: "Premium", price: "$4,000", desc: "Full automation system, custom APIs and monitoring" },
+    ],
     color: "#f59e0b",
     tagline: "Less copy-paste, fewer dropped leads, more time for real work.",
     overview: [
@@ -504,8 +572,14 @@ export const services: Service[] = [
     slug: "website-redesign-migration",
     icon: RefreshCw,
     title: "Website Redesign & Migration",
-    seoDescription: "New design, same traffic, a relaunch done properly. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "Website Redesign Services | THE JIMMY LAB",
+    seoDescription: "Website redesign services: new design, same traffic, a relaunch done properly, with migration and SEO preserved. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "A fresh look without losing what works, redesigns and platform moves with zero ranking or content loss.",
+    tiers: [
+      { name: "Basic", price: "$1,200", desc: "Design refresh, same structure, up to 10 pages" },
+      { name: "Standard", price: "$3,000", desc: "Full redesign, up to 20 pages, migration included" },
+      { name: "Premium", price: "$6,000", desc: "Complete rebuild, SEO preserved, unlimited pages" },
+    ],
     color: "#6366f1",
     tagline: "New design, same traffic, a relaunch done properly.",
     overview: [
@@ -541,8 +615,14 @@ export const services: Service[] = [
     slug: "code-review-technical-audit",
     icon: FileSearch,
     title: "Code Review & Technical Audit",
-    seoDescription: "Know exactly where your code stands, before it becomes a problem. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "Code Review & Technical Audit Services | THE JIMMY LAB",
+    seoDescription: "Code review and technical audit services: know exactly where your code stands, before it becomes a problem. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "A senior, independent look at your codebase, what is solid, what is risky, and what to fix first.",
+    tiers: [
+      { name: "Basic", price: "$500", desc: "Code review, top issues ranked" },
+      { name: "Standard", price: "$1,200", desc: "Full audit, architecture, security and performance" },
+      { name: "Premium", price: "$2,000", desc: "Deep audit, action plan and fix guidance" },
+    ],
     color: "#10b981",
     tagline: "Know exactly where your code stands, before it becomes a problem.",
     overview: [
@@ -578,8 +658,14 @@ export const services: Service[] = [
     slug: "nextjs-development",
     icon: Rocket,
     title: "Next.js Development",
+    seoTitle: "Next.js Development Agency | THE JIMMY LAB",
     seoDescription: "Next.js development services: fast, server-rendered websites and web apps, built to scale. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Next.js websites and web apps, fast, server-rendered and built to scale from day one.",
+    tiers: [
+      { name: "Basic", price: "$2,000", desc: "Next.js site, up to 10 pages, SSR by default" },
+      { name: "Standard", price: "$5,000", desc: "Next.js web app, CMS, App Router and TypeScript" },
+      { name: "Premium", price: "$10,000", desc: "Full Next.js platform, custom backend and scale" },
+    ],
     color: "#38bdf8",
     tagline: "Next.js builds for growing businesses: fast pages, clean code, and a launch in weeks, not months.",
     overview: [
@@ -616,8 +702,14 @@ export const services: Service[] = [
     slug: "react-website-redesign",
     icon: Layers,
     title: "React Website Redesign",
+    seoTitle: "React Website Redesign Services for SaaS | THE JIMMY LAB",
     seoDescription: "React website redesign services for SaaS: a faster, clearer product site without losing traffic. Custom quote. USA, UK, Europe & the Gulf.",
     desc: "React redesigns for SaaS companies, a faster, clearer product site without losing traffic or users.",
+    tiers: [
+      { name: "Basic", price: "$1,500", desc: "React redesign, up to 10 pages, same traffic" },
+      { name: "Standard", price: "$3,500", desc: "Full SaaS redesign, design system, SEO protected" },
+      { name: "Premium", price: "$6,000", desc: "Complete rebuild, conversion pages and performance budget" },
+    ],
     color: "#fb7185",
     tagline: "A React redesign for your SaaS product, new design, same traffic, better conversions.",
     overview: [
@@ -654,8 +746,14 @@ export const services: Service[] = [
     slug: "ai-chatbot-integration",
     icon: Bot,
     title: "AI Chatbot Integration",
-    seoDescription: "AI chatbots on your website that answer from your own content. Custom quote. Serving the USA, UK, Europe & the Gulf.",
+    seoTitle: "AI Chatbot Integration Services | THE JIMMY LAB",
+    seoDescription: "AI chatbot integration services: AI chatbots on your website that answer from your own content. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "AI chatbots on your website that answer from your own content, trained on your docs, not on guesswork.",
+    tiers: [
+      { name: "Basic", price: "$1,200", desc: "Chatbot on your site, answers from your content" },
+      { name: "Standard", price: "$2,500", desc: "Grounded chatbot, human handover and brand-matched UI" },
+      { name: "Premium", price: "$4,000", desc: "Advanced chatbot, analytics, multi-channel and training" },
+    ],
     color: "#facc15",
     tagline: "A chatbot that knows your business, answers grounded in your own content, live on your site.",
     overview: [
@@ -693,8 +791,13 @@ export const services: Service[] = [
     icon: Orbit,
     title: "Three.js & Interactive 3D",
     seoTitle: "Three.js 3D Website Development | THE JIMMY LAB",
-    seoDescription: "Interactive 3D websites with Three.js, configurators and scenes that stay fast on a phone. Custom quote.",
+    seoDescription: "Three.js 3D website development: interactive 3D websites with configurators and scenes that stay fast on a phone. Custom quote. Serving the USA, UK, Europe & the Gulf.",
     desc: "Interactive 3D websites with Three.js, product configurators and scenes that stay fast on a phone.",
+    tiers: [
+      { name: "Basic", price: "$1,500", desc: "One 3D scene or product viewer" },
+      { name: "Standard", price: "$3,500", desc: "Scroll-driven 3D, configurator, performance budget" },
+      { name: "Premium", price: "$6,000", desc: "Full interactive 3D experience, custom models and scenes" },
+    ],
     color: "#c084fc",
     tagline: "3D on the web that earns its place, interactive, on-brand, and fast enough for a phone.",
     overview: [
