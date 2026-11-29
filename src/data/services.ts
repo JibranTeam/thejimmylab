@@ -86,6 +86,8 @@ export const services: Service[] = [
       { q: "How long does a typical web project take?", a: "A marketing site typically takes 2–4 weeks, while a full web application can take 6–16 weeks depending on scope and complexity." },
       { q: "Do you provide ongoing support?", a: "Yes, we offer maintenance and retainer packages covering updates, monitoring and new feature development." },
       { q: "Can you work with our existing codebase?", a: "Absolutely. We regularly audit, refactor and extend existing React, Node.js and PHP codebases." },
+      { q: "What is web development?", a: "Web development is the design and building of websites and web applications, from marketing sites and online stores to SaaS platforms and internal tools. It covers the code visitors see, the server and database behind it, and the speed, security and structure that keep it running as you grow." },
+      { q: "Why does professional web development matter for a business?", a: "Your website is often the first check a buyer makes. A fast, secure site that loads well on every device builds trust, ranks better on Google, and converts more visitors into enquiries. A slow or broken site loses those buyers before they ever contact you." },
     ],
   },
   {
@@ -351,6 +353,8 @@ export const services: Service[] = [
       { q: "How many concepts do we get?", a: "We present two to three distinct strategic directions, then refine the chosen route together until it's right." },
       { q: "Do you redesign existing logos?", a: "Yes, evolutionary refreshes that keep your equity while modernising the mark are a big part of our work." },
       { q: "What files do we receive?", a: "Full vector and raster suites, plus favicon, app icons and a printable brand guidelines document." },
+      { q: "What is included in logo design and branding?", a: "It starts with strategy and concepts, then a refined logo suite, primary, secondary and icon marks, plus colour, typography and usage guidelines. You receive full vector and raster files, social and stationery sizes, and a brand guidelines document your whole team can follow." },
+      { q: "Why does branding matter for a small business?", a: "A clear, consistent brand makes you recognisable and easier to trust. The same mark, colours and voice everywhere, on your site, social profiles and documents, makes a small business look established, and makes every later marketing effort work harder." },
     ],
   },
   {
@@ -480,6 +484,8 @@ export const services: Service[] = [
       { q: "How long before SEO results show?", a: "Technical and speed fixes usually show within weeks; ranking and traffic growth typically builds over 2–3 months." },
       { q: "Do you write content too?", a: "We map keywords and optimize existing pages, and can brief or produce SEO content as part of a package." },
       { q: "Is this a one-time job or ongoing?", a: "Both, a one-time audit and fix, or a monthly retainer for continuous optimization and reporting." },
+      { q: "What is SEO, and what does it include?", a: "Search engine optimization, or SEO, is the work that helps your site rank on Google for the searches your buyers actually make. It includes a technical audit, on-page titles and structure, speed and Core Web Vitals fixes, schema, keyword mapping and internal links, with monthly reporting on rankings and traffic." },
+      { q: "Can I do SEO myself?", a: "You can cover the basics yourself, such as writing clear page titles and useful content. Technical SEO, crawl and indexation problems, redirect issues, schema and speed bottlenecks, usually needs specialist tools and experience. Most clients start with our audit, then choose a one-time fix or a monthly plan." },
     ],
   },
   {
@@ -696,6 +702,8 @@ export const services: Service[] = [
       { q: "How much does a Next.js website cost?", a: "It depends on scope, pages, design, integrations and content. We price per project with a custom quote, so you pay for what you actually need and nothing you do not. Tell us the scope and we will quote it plainly." },
       { q: "Do you work with startups in the USA and UK?", a: "Yes, we build Next.js websites for businesses in the USA and UK, from startups to established companies, as an in-house team with daily overlap and a one-hour average response time." },
       { q: "Can you rebuild our existing site in Next.js?", a: "Yes. We migrate content, preserve your URLs with redirect mapping, and keep your search rankings intact, see our redesign and migration service." },
+      { q: "What is Next.js development?", a: "Next.js development means building websites and web apps with Next.js, a React framework that renders pages on the server by default. That makes pages fast, easy for Google to index, and able to grow from a marketing site into a full web application in one codebase." },
+      { q: "Why use Next.js instead of a regular website builder?", a: "Next.js removes the usual trade-off between speed, SEO and flexibility. You get server-rendered pages that search engines see immediately, app-like interactions for visitors, and clean code your next developer can understand, without the limits and plugin overhead of a page builder." },
     ],
   },
   {
@@ -784,6 +792,8 @@ export const services: Service[] = [
       { q: "Will the chatbot make things up?", a: "It is built to answer only from your content, and to say when it does not know. We review early conversations to catch and fix anything it gets wrong." },
       { q: "Can it take bookings or capture leads?", a: "Yes, it can collect details, book calls and pass leads to your CRM or inbox, with a human notified immediately." },
       { q: "What content does it need from us?", a: "Your existing pages, FAQs and docs are usually enough to start. Gaps become a short list of pages to write, not a big project." },
+      { q: "What is AI chatbot integration?", a: "AI chatbot integration means adding a chatbot to your website that answers visitors from your own content, your product docs, FAQs, pricing pages and support articles. Answers stay grounded in what you actually wrote, and questions it cannot answer are handed over to a human." },
+      { q: "Why add an AI chatbot to my website?", a: "Visitors ask the same questions again and again, often outside working hours. A grounded chatbot answers instantly, 24/7, captures leads and books calls, and frees your team from repeating the same replies, while your team still handles the questions that need a person." },
     ],
   },
   {
