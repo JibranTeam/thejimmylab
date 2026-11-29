@@ -1,6 +1,4 @@
-import { useEffect } from "react";
 import { ArrowLeft, ArrowRight, Check, Code2 } from "lucide-react";
-import { services } from "../data/services";
 
 /**
  * Pricing - three packages, Basic / Standard / Premium, each with a
@@ -66,15 +64,6 @@ const otherServices: { name: string; price: string }[] = [
 ];
 
 export default function PricingPage() {
-  // Jump to one service's row when a service page links here with an anchor
-  // (for example /pricing#pricing-logo-design-branding).
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (!hash) return;
-    const el = document.getElementById(hash.slice(1));
-    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#05070a] text-white">
       <div className="rule-grid" aria-hidden="true" />
@@ -147,36 +136,6 @@ export default function PricingPage() {
                     <span className="text-sm text-white/70 whitespace-nowrap">{service.price}</span>
                   </div>
                 ))}
-              </div>
-            </div>
-            <div className="mt-14">
-              <h2 className="font-['Syne'] text-2xl font-bold text-white mb-2 text-center">Pricing by service</h2>
-              <p className="text-white/60 leading-relaxed mb-8 text-center max-w-xl mx-auto">Every service, with its own Basic, Standard and Premium starting prices. Larger or custom work is quoted individually.</p>
-              <div className="rounded-2xl border border-white/10 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm min-w-[640px]">
-                    <thead>
-                      <tr className="border-b border-white/10 bg-white/[0.04]">
-                        <th className="px-5 py-4 font-semibold text-white">Service</th>
-                        <th className="px-5 py-4 font-semibold text-white">Basic</th>
-                        <th className="px-5 py-4 font-semibold text-white">Standard</th>
-                        <th className="px-5 py-4 font-semibold text-white">Premium</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {services.map((service) => (
-                        <tr key={service.slug} id={`pricing-${service.slug}`} className="border-b border-white/5 last:border-0 hover:bg-white/[0.03] transition-colors scroll-mt-24">
-                          <td className="px-5 py-4">
-                            <a href={`/services/${service.slug}`} className="font-semibold text-white hover:text-[#ff6b35] transition-colors">{service.title}</a>
-                          </td>
-                          <td className="px-5 py-4 text-white/70 whitespace-nowrap">{service.tiers?.[0] ? `from ${service.tiers[0].price}` : "Custom quote"}</td>
-                          <td className="px-5 py-4 text-white/70 whitespace-nowrap">{service.tiers?.[1] ? `from ${service.tiers[1].price}` : "Custom quote"}</td>
-                          <td className="px-5 py-4 text-white/70 whitespace-nowrap">{service.tiers?.[2] ? `from ${service.tiers[2].price}` : "Custom quote"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
               </div>
             </div>
             <div className="rounded-3xl glass p-8 sm:p-10 text-center mt-14">
