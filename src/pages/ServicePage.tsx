@@ -272,7 +272,7 @@ export default function ServicePage({ service }: { service: Service }) {
       </section>
 
       {service.tiers && service.tiers.length > 0 && (
-        <section className="relative py-20 bg-[#3A373E]/60 border-t border-white/5">
+        <section className="relative py-20">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -285,7 +285,7 @@ export default function ServicePage({ service }: { service: Service }) {
               <h2 className="font-['Syne'] text-3xl md:text-4xl font-bold text-white mt-3">What it costs</h2>
               <p className="text-white/60 leading-relaxed mt-4">Three packages for this service. Pick the one that fits, and we quote the exact price for your scope before any work starts.</p>
             </motion.div>
-            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
               {service.tiers.map((tier, i) => (
                 <motion.div
                   key={tier.name}
@@ -303,7 +303,7 @@ export default function ServicePage({ service }: { service: Service }) {
                   {tier.name === "Standard" && (
                     <span className="self-start text-[10px] font-bold tracking-[0.18em] uppercase bg-[#ff6b35] text-white px-3 py-1 rounded-full mb-5">Most popular</span>
                   )}
-                  <h3 className="font-['Syne'] text-2xl font-bold text-white mb-1">{tier.name}</h3>
+                  <h2 className="font-['Syne'] text-2xl font-bold text-white mb-1">{tier.name}</h2>
                   <p className="text-white/60 leading-relaxed text-sm mb-6">{tier.desc}</p>
                   <p className="mb-6">
                     <span className="text-sm text-white/50">Starting from</span>
@@ -321,6 +321,13 @@ export default function ServicePage({ service }: { service: Service }) {
                   </a>
                 </motion.div>
               ))}
+            </div>
+            <div className="rounded-3xl glass p-8 sm:p-10 text-center mt-14 max-w-6xl mx-auto">
+              <h2 className="font-['Syne'] text-2xl font-bold text-white mb-3">Need something bigger or custom?</h2>
+              <p className="text-white/60 leading-relaxed mb-6 max-w-xl mx-auto">Larger platforms, custom scope and ongoing work are quoted individually. Tell us what you are building and we will give you an exact price before any work starts.</p>
+              <a href="/#connect" className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold">
+                Get a custom quote <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
             <p className="text-center text-white/50 text-sm mt-10">
               Larger or custom work is quoted individually. <a href="/pricing" className="text-white/70 underline hover:text-[#ff6b35] transition-colors">See all pricing</a>
