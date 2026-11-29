@@ -60,9 +60,18 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 100);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 100);
+      // A mega menu must not stay open over the page while scrolling.
+      setOpenMenu(null);
+    };
+    const handleResize = () => setOpenMenu(null);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
@@ -208,15 +217,15 @@ const Navigation = () => {
   const activeMenu = openMenu ? megaMenus[openMenu] : null;
   return (
     <nav className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-500', scrolled ? 'bg-[#3A373E]/40 backdrop-blur-xl py-3 shadow-lg' : 'bg-transparent py-6')} onMouseLeave={() => setOpenMenu(null)}>
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-3 group">
+      <div className="max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-3 group shrink-0">
           <svg viewBox="0 0 40 36" className="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
             <path d="M20 3 L37 33 H3 Z" stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
             <path d="M20 12 L29 28 H11 Z" stroke="#ffffff" strokeWidth="1.3" strokeLinejoin="round" opacity="0.65" />
           </svg>
           <span className="text-[14px] font-medium tracking-[0.22em] text-white whitespace-nowrap">THE&nbsp;JIMMY&nbsp;LAB</span>
         </a>
-        <div className="hidden md:flex items-center gap-9">
+        <div className="hidden md:flex items-center gap-6 2xl:gap-9">
           {navItems.map((item) => {
             const isOpenMenu = openMenu === item.menu;
             return (
@@ -233,8 +242,8 @@ const Navigation = () => {
               </a>
             );
           })}
-          <a href="#connect" onMouseEnter={() => setOpenMenu(null)} onClick={(e) => { e.preventDefault(); setOpenMenu(null); goToConnect(); }} className="btn-primary">Start Project <ArrowUpRight className="w-3.5 h-3.5" /></a>
-          <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" onMouseEnter={() => setOpenMenu(null)} className="btn-fiverr justify-center px-[1.6rem] py-[0.85rem] text-[0.78rem] tracking-[0.06em]"><span>Hire on Fiverr</span> <ArrowUpRight className="w-3.5 h-3.5" /></a>
+          <a href="#connect" onMouseEnter={() => setOpenMenu(null)} onClick={(e) => { e.preventDefault(); setOpenMenu(null); goToConnect(); }} className="btn-primary whitespace-nowrap shrink-0">Start Project <ArrowUpRight className="w-3.5 h-3.5" /></a>
+          <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" onMouseEnter={() => setOpenMenu(null)} className="btn-fiverr justify-center whitespace-nowrap shrink-0 px-[1.6rem] py-[0.85rem] text-[0.78rem] tracking-[0.06em]"><span>Hire on Fiverr</span> <ArrowUpRight className="w-3.5 h-3.5" /></a>
         </div>
         <button className="md:hidden text-white p-2" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen}>{isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}</button>
       </div>
@@ -250,7 +259,7 @@ const Navigation = () => {
             className="absolute top-full left-0 right-0 hidden md:block"
           >
             <div className="bg-[#0d0d12]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
-              <div className="max-w-7xl mx-auto px-6 py-8 grid gap-5" style={{ gridTemplateColumns: `repeat(${activeMenu.columns.length + 1}, minmax(0, 1fr))` }}>
+              <div className="max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14 py-8 grid gap-5" style={{ gridTemplateColumns: `repeat(${activeMenu.columns.length + 1}, minmax(0, 1fr))` }}>
                 {activeMenu.columns.map((col, ci) => (
                   <div key={ci} className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
                     {col.map((group) => (
