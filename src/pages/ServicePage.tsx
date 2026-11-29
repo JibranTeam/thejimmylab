@@ -282,7 +282,7 @@ export default function ServicePage({ service }: { service: Service }) {
               className="text-center max-w-2xl mx-auto mb-14"
             >
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ff6b35]">Pricing</span>
-              <h2 className="font-['Syne'] text-3xl md:text-4xl font-bold text-white mt-3">What it costs</h2>
+              <h2 className="font-['Syne'] text-3xl md:text-4xl font-bold text-white mt-3">Simple pricing, no surprises.</h2>
               <p className="text-white/60 leading-relaxed mt-4">Three packages for this service. Pick the one that fits, and we quote the exact price for your scope before any work starts.</p>
             </motion.div>
             <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
