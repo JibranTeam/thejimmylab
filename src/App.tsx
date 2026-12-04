@@ -1322,27 +1322,12 @@ const ConnectSection = () => {
   const briefRef = useRef<HTMLTextAreaElement>(null);
   const email = 'thejimmylab@gmail.com';
   // Shown on the site; the mailto link still points at the original Gmail
-  // inbox until a real hello@thejimmylab.com mailbox exists.
-  const displayEmail = 'hello@thejimmylab.com';
+  // inbox until a real support@thejimmylab.com mailbox exists.
+  const displayEmail = 'support@thejimmylab.com';
   // Direct-send backend: Formspree form for thejimmylab@gmail.com.
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeekyqk';
   const copyEmail = () => { navigator.clipboard?.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 2000); };
 
-  // Suggestion chips above the "Tell us about the project" box: clicking one
-  // drops its starter text into the box (appended on a new line if the box
-  // already has text), so the visitor just finishes the sentence.
-  const projectSuggestions = [
-    '💡 Hey Jimmy, can you help me with...',
-    '🕐 Can you provide your hourly rates for...',
-  ];
-  const insertSuggestion = (suggestion: string) => {
-    setBrief((prev) => (prev.trim() ? prev.trimEnd() + '\n' + suggestion : suggestion));
-    window.setTimeout(() => {
-      briefRef.current?.focus();
-      const len = briefRef.current?.value.length ?? 0;
-      briefRef.current?.setSelectionRange(len, len);
-    }, 50);
-  };
 
   // Emoji picker + attachments, both inside the brief box. Emoji inserts at
   // the cursor; attachments are sent with the form (FormData) when present.
@@ -1459,16 +1444,15 @@ const ConnectSection = () => {
           <div className="flex flex-col">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5">Contact<span className="block w-10 h-[2px] mt-2" style={{ backgroundColor: '#ff6b35' }} /></p>
             <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.<span className="inline-block w-[0.14em] h-[0.14em] rounded-full bg-[#22c55e] ml-[0.08em]" /></span></h2>
-            <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[400px]">Have an idea or a project? Send us an email, hire us on Fiverr, or use the form. One team, end to end. From first sketch to shipped product, the same people carry your project all the way.</p>
+            <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[400px]">One team, end to end. From first sketch to shipped product, the same people carry your project all the way.</p>
             <div className="mt-7 self-start inline-flex items-center gap-2.5 rounded-full border border-[#ff6b35]/30 bg-[#ff6b35]/[0.07] px-4 py-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b35] animate-pulse shrink-0" />
               <span className="font-mono text-[12px] text-[#ff6b35] tracking-tight whitespace-nowrap">Accepting projects</span>
             </div>
             <div className="mt-10">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-white/60 mb-3.5">Send an email</p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <a href={'mailto:' + email} className="btn-ghost" style={{ textTransform: 'none', letterSpacing: '0.05em' }}><Mail className="w-4 h-4" /><span>{displayEmail}</span><ArrowUpRight className="w-4 h-4" /></a>
-                <button onClick={copyEmail} className="inline-flex items-center gap-2 rounded-md border border-white/[0.12] bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all shrink-0"><Copy className="w-3.5 h-3.5" />{copied ? 'Copied!' : 'Copy Email'}</button>
+              <div className="flex items-center gap-2.5">
+                <a href={'mailto:' + email} className="inline-flex items-center gap-2 text-[15px] text-white hover:text-[#ff6b35] transition-colors"><Mail className="w-4 h-4 shrink-0 text-white/50" /><span>{displayEmail}</span></a>
+                <button onClick={copyEmail} aria-label="Copy email address" className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-white/[0.12] bg-white/[0.06] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all shrink-0">{copied ? <Check className="w-3.5 h-3.5 text-[#ff6b35]" /> : <Copy className="w-3.5 h-3.5" />}</button>
               </div>
               <div className="mt-3"><a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="btn-fiverr"><span>Hire on Fiverr</span><ArrowUpRight className="w-4 h-4" /></a></div>
             </div>
@@ -1476,7 +1460,7 @@ const ConnectSection = () => {
               <div className="absolute inset-0 opacity-[0.07] pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)', backgroundSize: '14px 14px' }} />
               <div className="absolute right-6 top-6 flex items-center justify-center"><span className="absolute w-6 h-6 rounded-full bg-[#ff6b35]/20 animate-ping"></span><span className="relative w-2.5 h-2.5 rounded-full bg-[#ff6b35] shadow-[0_0_10px_rgba(255,107,53,0.6)]"></span></div>
               <h3 className="relative text-lg font-['Syne'] font-bold text-white mb-2 flex items-center gap-2.5"><Globe className="w-5 h-5 text-[#ff6b35]" /> Working Globally</h3>
-              <p className="relative text-xs text-white/70 leading-relaxed font-light">Includes USA, UK, Europe, the Gulf, Australia, Canada, Russia, China and Japan, and more.</p>
+              <p className="relative text-xs text-white/70 leading-relaxed font-light">Includes USA, UK, Europe, the Gulf, Australia, Canada and more.</p>
             </div>
           </div>
           <div className="connect-card rounded-2xl bg-[#3A373E]/40 backdrop-blur-xl border border-white/[0.08] p-8 sm:p-10">
@@ -1499,7 +1483,6 @@ const ConnectSection = () => {
               </div>
               <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">When do you want to start?</label><div className="relative"><Calendar className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={timeline} onChange={(e) => setTimeline(e.target.value)} aria-label="When do you want to start?" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a timeline</option><option>As soon as possible</option><option>Within 1 month</option><option>1–3 months</option><option>3+ months</option><option>Just exploring</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
               <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Tell us about the project <span className="text-[#ff5a4e]">*</span></label><div className="relative rounded-md border border-white/[0.08] bg-[#1a1a1a] px-4 py-3.5 focus-within:border-[#ff6b35]/60 transition-colors"><MessageSquare className="pointer-events-none absolute left-4 top-4 w-[18px] h-[18px] text-white/40" /><textarea ref={briefRef} value={brief} onChange={(e) => setBrief(e.target.value)} rows={5} required maxLength={2500} placeholder="Project overview, goals, timelines, etc..." className="w-full bg-transparent border-0 pl-8 pr-0 py-0 text-[14px] text-white placeholder-white/25 focus:outline-none resize-y min-h-[140px] leading-relaxed" /><div className="mt-1.5 text-right font-mono text-[11px] text-white/60">{brief.length} / 2500</div><div className="relative mt-2 pt-2.5 border-t border-white/[0.06] flex items-center gap-2"><button type="button" onClick={() => setShowEmojiPicker((v) => !v)} aria-label="Add emoji" className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[16px] text-white/60 hover:text-white hover:bg-white/10 transition-all">😊</button><button type="button" onClick={() => fileInputRef.current?.click()} aria-label="Attach a file" className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[16px] text-white/60 hover:text-white hover:bg-white/10 transition-all">📎</button><input ref={fileInputRef} type="file" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />{showEmojiPicker && (<div className="absolute bottom-full left-0 mb-2 z-20 grid grid-cols-8 gap-1 rounded-lg border border-white/15 bg-[#3A373E] p-2 shadow-xl">{emojiList.map((emoji) => (<button key={emoji} type="button" onClick={() => insertEmoji(emoji)} className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[18px] hover:bg-white/10 transition-all">{emoji}</button>))}</div>)}</div>{attachments.length > 0 && (<div className="mt-2.5 flex flex-wrap gap-2">{attachments.map((file, i) => (<span key={file.name + i} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] text-white/70">{file.name} ({(file.size / 1024).toFixed(0)} KB)<button type="button" onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))} aria-label={'Remove ' + file.name} className="text-white/50 hover:text-white">×</button></span>))}</div>)}{attachError && (<p className="mt-2 text-[12px] text-[#ff5a4e]">{attachError}</p>)}</div></div>
-              <div className="flex flex-wrap gap-2">{projectSuggestions.map((suggestion) => (<button key={suggestion} type="button" onClick={() => insertSuggestion(suggestion)} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[12px] text-white/70 hover:text-white hover:border-[#ff6b35]/60 hover:bg-[#ff6b35]/10 transition-all">{suggestion}</button>))}</div>
               <button type="submit" disabled={sending} className="w-full h-[52px] mt-2 rounded-md bg-white text-[15px] font-semibold text-[#0a0a0a] hover:bg-white/90 transition-all shadow-[0_0_28px_rgba(255,255,255,0.12)] disabled:opacity-60 inline-flex items-center justify-center gap-2"><Send className="w-4 h-4" />{sending ? 'Sending…' : 'Send an Inquiry →'}</button>
               <p className="text-white/60 text-[13px] leading-relaxed flex items-center justify-center gap-2"><Lock className="w-3.5 h-3.5 text-white/50" /> Your information is secure and will never be shared.</p>
               {sent && (
