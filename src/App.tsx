@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu, X, Code2, Rocket, Zap, Users, ArrowRight, ArrowUpRight, Check, Star,
   Shield, ChevronDown, ChevronLeft, ChevronRight, Quote, Copy, Palette, Bot, Sparkles, ShoppingBag,
-  Mail, User, Layers, DollarSign, MessageSquare, Send, Lock, Globe, BarChart3
+  Mail, User, Layers, DollarSign, MessageSquare, Send, Lock, Globe, BarChart3, Building
 } from 'lucide-react';
 import { cn } from './utils/cn';
 import { unsplashSrcSet } from './utils/images';
@@ -1311,6 +1311,7 @@ const ConnectSection = () => {
   const [brief, setBrief] = useState('');
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
+  const [company, setCompany] = useState('');
   const [projectType, setProjectType] = useState('');
   const [budget, setBudget] = useState('');
   const [sent, setSent] = useState(false);
@@ -1380,6 +1381,7 @@ const ConnectSection = () => {
   const inquiryText = [
     'Name: ' + name.trim(),
     'Email: ' + senderEmail.trim(),
+    'Company / Brand: ' + (company.trim() || 'Not specified'),
     'Project type: ' + (projectType || 'Not specified'),
     'Estimated budget: ' + (budget || 'Not specified'),
     '',
@@ -1394,6 +1396,7 @@ const ConnectSection = () => {
       const formData = new FormData();
       formData.append('name', name.trim());
       formData.append('email', senderEmail.trim());
+      formData.append('company', company.trim() || 'Not specified');
       formData.append('_replyto', senderEmail.trim());
       formData.append('_subject', 'Project inquiry' + (projectType ? ': ' + projectType : '') + ' - ' + name.trim());
       formData.append('projectType', projectType || 'Not specified');
@@ -1486,6 +1489,7 @@ const ConnectSection = () => {
                 <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Name <span className="text-[#ff5a4e]">*</span></label><div className="relative"><User className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
                 <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Email <span className="text-[#ff5a4e]">*</span></label><div className="relative"><Mail className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="email" required value={senderEmail} onChange={(e) => setSenderEmail(e.target.value)} placeholder="john@example.com" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
               </div>
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Company / Brand</label><div className="relative"><Building className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Your company or brand name" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
               <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
                 <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">Project Type</label><div className="relative"><Layers className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={projectType} onChange={(e) => setProjectType(e.target.value)} aria-label="Project Type" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a project type</option><option>Animation & Creative Development</option><option>Web Design & UI/UX</option><option>Website Redesign</option><option>Graphic Design</option><option>Logo Design</option><option>Branding & Visual Identity</option><option>Frontend Development</option><option>Backend Development</option><option>Full-Stack Development</option><option>Web Application / SaaS Development</option><option>E-Commerce Development</option><option>3D & Interactive Experiences</option><option>Product Configurators</option><option>Mobile App Development</option><option>Integration & Automation</option><option>SEO & Website Optimization</option><option>Website / Application Upgrade</option><option>Legacy Technology / Stack Migration</option><option>Maintenance & Technical Support</option><option>Code Review & Technical Audit</option><option>1:1 Consultation / Strategy</option><option>1:1 Learning / Training</option><option>Not Sure - Help Me Choose</option><option>Other</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
                 <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">Estimated Budget</label><div className="relative"><DollarSign className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={budget} onChange={(e) => setBudget(e.target.value)} aria-label="Estimated Budget" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a budget range</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$5,000</option><option>$5,000–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
