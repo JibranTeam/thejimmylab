@@ -1451,8 +1451,8 @@ const ConnectSection = () => {
         </div>
         <div className="grid lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-16 lg:gap-20 items-start">
           <div className="flex flex-col">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5">Contact<span className="block w-10 h-[2px] bg-[#ff6b35] mt-2" /></p>
-            <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.<span className="inline-block w-[0.14em] h-[0.14em] rounded-full bg-[#22c55e] ml-[0.08em]" /></span></h2>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5">Contact<span className="block w-10 h-[2px] mt-2" style={{ backgroundColor: '#ff6b35' }} /></p>
+            <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.<span className="inline-block w-[0.14em] h-[0.14em] rounded-full bg-[#22c55e] ml-[0.08em]" /></span></h2>
             <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[400px]">Have an idea or a project? Send us an email, hire us on Fiverr, or use the form. One team, end to end. From first sketch to shipped product, the same people carry your project all the way.</p>
             <div className="mt-7 self-start inline-flex items-center gap-2.5 rounded-full border border-[#ff6b35]/30 bg-[#ff6b35]/[0.07] px-4 py-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b35] animate-pulse shrink-0" />
@@ -1475,7 +1475,7 @@ const ConnectSection = () => {
           </div>
           <div className="connect-card rounded-2xl bg-[#3A373E]/40 backdrop-blur-xl border border-white/[0.08] p-8 sm:p-10">
             <div className="flex items-stretch gap-3 mb-8">
-              <span className="w-1 rounded-full bg-[#ff6b35] shrink-0" />
+              <span className="w-1 rounded-full shrink-0" style={{ backgroundColor: '#ff6b35' }} />
               <div>
                 <h3 className="font-['Syne'] text-[26px] font-bold text-white leading-tight">Send a Project Inquiry</h3>
                 <p className="text-white/60 text-[14px] leading-relaxed mt-1.5">Tell us about your project and we'll get back to you shortly.</p>
