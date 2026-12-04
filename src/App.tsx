@@ -1322,8 +1322,8 @@ const ConnectSection = () => {
   const briefRef = useRef<HTMLTextAreaElement>(null);
   const email = 'thejimmylab@gmail.com';
   // Shown on the site; the mailto link still points at the original Gmail
-  // inbox until a real hello@thejimmylab.com mailbox exists.
-  const displayEmail = 'hello@thejimmylab.com';
+  // inbox until a real support@thejimmylab.com mailbox exists.
+  const displayEmail = 'support@thejimmylab.com';
   // Direct-send backend: Formspree form for thejimmylab@gmail.com.
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeekyqk';
   const copyEmail = () => { navigator.clipboard?.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 2000); };
@@ -1450,10 +1450,9 @@ const ConnectSection = () => {
               <span className="font-mono text-[12px] text-[#ff6b35] tracking-tight whitespace-nowrap">Accepting projects</span>
             </div>
             <div className="mt-10">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-white/60 mb-3.5">Send an email</p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <a href={'mailto:' + email} className="btn-ghost" style={{ textTransform: 'none', letterSpacing: '0.05em' }}><Mail className="w-4 h-4" /><span>{displayEmail}</span><ArrowUpRight className="w-4 h-4" /></a>
-                <button onClick={copyEmail} className="inline-flex items-center gap-2 rounded-md border border-white/[0.12] bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all shrink-0"><Copy className="w-3.5 h-3.5" />{copied ? 'Copied!' : 'Copy Email'}</button>
+              <div className="flex items-center gap-2.5">
+                <a href={'mailto:' + email} className="inline-flex items-center gap-2 text-[15px] text-white hover:text-[#ff6b35] transition-colors"><Mail className="w-4 h-4 shrink-0 text-white/50" /><span>{displayEmail}</span></a>
+                <button onClick={copyEmail} aria-label="Copy email address" className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-white/[0.12] bg-white/[0.06] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all shrink-0">{copied ? <Check className="w-3.5 h-3.5 text-[#ff6b35]" /> : <Copy className="w-3.5 h-3.5" />}</button>
               </div>
               <div className="mt-3"><a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="btn-fiverr"><span>Hire on Fiverr</span><ArrowUpRight className="w-4 h-4" /></a></div>
             </div>
