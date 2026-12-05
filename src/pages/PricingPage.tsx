@@ -98,10 +98,10 @@ export default function PricingPage() {
                 <div
                   key={tier.name}
                   className={
-                    "rounded-3xl border p-8 flex flex-col " +
+                    "rounded-3xl border-2 p-8 flex flex-col " +
                     (tier.popular
                       ? "border-[#ff6b35] bg-[#ff6b35]/[0.08] shadow-[0_0_40px_rgba(255,107,53,0.18)]"
-                      : "border-white/10 bg-white/[0.04]")
+                      : "border-white/25 bg-white/[0.04]")
                   }
                 >
                   {tier.popular && (
@@ -131,7 +131,7 @@ export default function PricingPage() {
               <p className="text-white/60 leading-relaxed mb-8 text-center max-w-xl mx-auto">Starting prices for the work that sits outside the three website packages.</p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {otherServices.map((service) => (
-                  <div key={service.name} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 flex items-center justify-between gap-4">
+                  <div key={service.name} className="rounded-2xl border-2 border-white/25 bg-white/[0.04] p-5 flex items-center justify-between gap-4">
                     <span className="font-semibold text-white">{service.name}</span>
                     <span className="text-sm text-white/70 whitespace-nowrap">{service.price}</span>
                   </div>

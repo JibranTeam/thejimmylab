@@ -118,14 +118,14 @@ export default function JournalPostPage({ post }: { post: JournalPost }) {
                 ))}
               </div>
             ))}
-            <div className="rounded-2xl bg-[#070f1a] border border-[#ff6b35]/25 p-6 md:p-8">
+            <div className="rounded-2xl bg-[#070f1a] border-2 border-[#ff6b35]/25 p-6 md:p-8">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#ff6b35] mb-3">Takeaway</p>
               <p className="text-[15px] text-white/80 leading-relaxed">{post.takeaway}</p>
             </div>
             {relatedService && (
               <a
                 href={'/services/' + relatedService.slug}
-                className="group flex items-center gap-5 rounded-2xl border border-white/10 bg-[#3A373E] p-6 transition-all hover:border-white/25 hover:-translate-y-0.5"
+                className="group flex items-center gap-5 rounded-2xl border-2 border-white/25 bg-[#3A373E] p-6 transition-all hover:border-white/25 hover:-translate-y-0.5"
               >
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${relatedService.color}1f` }}>
                   <relatedService.icon className="w-6 h-6" style={{ color: relatedService.color }} />
@@ -141,7 +141,7 @@ export default function JournalPostPage({ post }: { post: JournalPost }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 mt-12">
-            <a href="#journal" className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/15 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all">
+            <a href="#journal" className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/25 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all">
               <ArrowLeft className="w-4 h-4" /> Back to Journal
             </a>
             <a href="#connect" onClick={(e) => { e.preventDefault(); goToConnect(); }} className="btn-primary">
@@ -152,13 +152,13 @@ export default function JournalPostPage({ post }: { post: JournalPost }) {
           {(newerPost || olderPost) && (
             <div className="grid sm:grid-cols-2 gap-4 mt-8">
               {newerPost ? (
-                <a href={'/journal/' + newerPost.id} className="group rounded-2xl border border-white/10 bg-[#070f1a] p-5 hover:border-[#ff6b35]/30 transition-all">
+                <a href={'/journal/' + newerPost.id} className="group rounded-2xl border-2 border-white/25 bg-[#070f1a] p-5 hover:border-[#ff6b35]/30 transition-all">
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 mb-2">← Newer post</p>
                   <p className="font-['Syne'] font-bold text-white group-hover:text-[#ff6b35] transition-colors leading-snug">{newerPost.title}</p>
                 </a>
               ) : <div />}
               {olderPost ? (
-                <a href={'/journal/' + olderPost.id} className="group rounded-2xl border border-white/10 bg-[#070f1a] p-5 sm:text-right hover:border-[#ff6b35]/30 transition-all">
+                <a href={'/journal/' + olderPost.id} className="group rounded-2xl border-2 border-white/25 bg-[#070f1a] p-5 sm:text-right hover:border-[#ff6b35]/30 transition-all">
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 mb-2">Older post →</p>
                   <p className="font-['Syne'] font-bold text-white group-hover:text-[#ff6b35] transition-colors leading-snug">{olderPost.title}</p>
                 </a>
@@ -173,7 +173,7 @@ export default function JournalPostPage({ post }: { post: JournalPost }) {
           <h2 className="font-['Syne'] text-2xl md:text-3xl font-bold text-white mb-8">More from the Journal</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {others.map((other) => (
-              <article key={other.id} className="group flex flex-col justify-between bg-[#070f1a] rounded-2xl p-5 border border-white/10 hover:border-[#ff6b35]/30 transition-all duration-500">
+              <article key={other.id} className="group flex flex-col justify-between bg-[#070f1a] rounded-2xl p-5 border-2 border-white/25 hover:border-[#ff6b35]/30 transition-all duration-500">
                 <div>
                   <div className="relative overflow-hidden rounded-xl aspect-[16/10] mb-5 bg-[#3A373E] border border-white/[0.06]">
                     <img src={other.image} srcSet={unsplashSrcSet(other.image)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={other.title} className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />

@@ -59,7 +59,7 @@ export default function TermsPage() {
               <p className="text-white/70 leading-relaxed">These terms may change; the updated version will be posted here with a new date. For an ongoing project, the terms agreed in your project quote apply.</p>
             </div>
             <div className="pt-4">
-              <a href="/" className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/15 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all">
+              <a href="/" className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/25 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all">
                 Back to Home
               </a>
             </div>

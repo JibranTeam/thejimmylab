@@ -101,7 +101,7 @@ export default function ServicePage({ service }: { service: Service }) {
                 </a>
                 <a
                   href="#faq"
-                  className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/15 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/25 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all"
                 >
                   Read the FAQ
                 </a>
@@ -164,7 +164,7 @@ export default function ServicePage({ service }: { service: Service }) {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.55, delay: 0.1 }}
           >
-            <div className="rounded-2xl p-7 border border-white/10 bg-[#3A373E] shadow-[10px_10px_0_rgba(0,0,0,0.3)]">
+            <div className="rounded-2xl p-7 border-2 border-white/25 bg-[#3A373E] shadow-[10px_10px_0_rgba(0,0,0,0.3)]">
               <h3 className="font-['Syne'] text-xl font-bold text-white mb-5">What you get</h3>
               <ul className="space-y-3.5">
                 {service.deliverables.map((d) => (
@@ -208,7 +208,7 @@ export default function ServicePage({ service }: { service: Service }) {
                     )}
                   </>
                 );
-                const cls = "group rounded-2xl p-7 border border-white/10 bg-[#3A373E] hover:border-white/20 transition-all duration-300 hover:-translate-y-1 block";
+                const cls = "group rounded-2xl p-7 border-2 border-white/25 bg-[#3A373E] hover:border-white/40 transition-all duration-300 hover:-translate-y-1 block";
                 return inc.link ? (
                   <motion.a
                     key={inc.title}
@@ -259,7 +259,7 @@ export default function ServicePage({ service }: { service: Service }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="group rounded-2xl p-7 border border-white/10 bg-[#3A373E] hover:border-white/20 transition-all duration-300 hover:-translate-y-1"
+                className="group rounded-2xl p-7 border-2 border-white/25 bg-[#3A373E] hover:border-white/40 transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-5 transition-transform group-hover:scale-110" style={{ backgroundColor: `${service.color}1f` }}>
                   <service.icon className="w-5 h-5" style={{ color: service.color }} />
@@ -295,10 +295,10 @@ export default function ServicePage({ service }: { service: Service }) {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.5, delay: i * 0.06 }}
                   className={
-                    "rounded-3xl border p-8 flex flex-col " +
+                    "rounded-3xl border-2 p-8 flex flex-col " +
                     (tier.name === "Standard"
                       ? "border-[#ff6b35] bg-[#ff6b35]/[0.08] shadow-[0_0_40px_rgba(255,107,53,0.18)]"
-                      : "border-white/10 bg-white/[0.04]")
+                      : "border-white/25 bg-white/[0.04]")
                   }
                 >
                   {tier.name === "Standard" && (
@@ -353,7 +353,7 @@ export default function ServicePage({ service }: { service: Service }) {
             {service.faq.map((f, i) => {
               const open = openFaq === i;
               return (
-                <div key={f.q} className="rounded-xl border border-white/10 bg-[#111d30] overflow-hidden">
+                <div key={f.q} className="rounded-xl border-2 border-white/25 bg-[#111d30] overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(open ? null : i)}
@@ -393,7 +393,7 @@ export default function ServicePage({ service }: { service: Service }) {
               <a
                 key={s.slug}
                 href={`/services/${s.slug}`}
-                className="group rounded-2xl p-6 border border-white/10 bg-[#3A373E] hover:-translate-y-1 transition-all duration-300"
+                className="group rounded-2xl p-6 border-2 border-white/25 bg-[#3A373E] hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ backgroundColor: `${s.color}1f` }}>
                   <s.icon className="w-6 h-6" style={{ color: s.color }} />
@@ -422,7 +422,7 @@ export default function ServicePage({ service }: { service: Service }) {
             <a href="mailto:thejimmylab@gmail.com" className="btn-primary">
               Get a free consultation <ArrowRight className="w-4 h-4" />
             </a>
-            <a href="#services" className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/15 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all">
+            <a href="#services" className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/25 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all">
               Back to Services
             </a>
           </div>
