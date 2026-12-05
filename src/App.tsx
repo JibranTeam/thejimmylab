@@ -1386,18 +1386,10 @@ const ConnectSection = () => {
       <div className="max-w-[720px] mx-auto px-6 sm:px-10 w-full">
         <div className="text-center">
           <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5 flex items-center justify-center gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />Contact</p>
-          <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.</span></h2>
+          <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)]">Send a Project Inquiry</h2>
           <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[520px] mx-auto">Tell us about your project and we'll reach out directly.</p>
-          <div className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#ff6b35]/30 bg-[#ff6b35]/[0.07] px-4 py-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b35] animate-pulse shrink-0" />
-            <span className="font-mono text-[12px] text-[#ff6b35] tracking-tight whitespace-nowrap">Accepting projects</span>
-          </div>
         </div>
         <div className="mt-14 text-left">
-          <div className="flex items-stretch gap-3 mb-8">
-            <span className="w-1 rounded-full shrink-0" style={{ backgroundColor: '#ffffff' }} />
-            <h3 className="font-['Syne'] text-[26px] font-bold text-white leading-tight">Send a Project Inquiry</h3>
-          </div>
           <form className="space-y-6" onSubmit={submitInquiry}>
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
               <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Name <span className="text-[#ff5a4e]">*</span></label><input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] px-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div>
