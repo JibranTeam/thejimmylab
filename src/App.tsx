@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu, X, Code2, Rocket, Zap, Users, ArrowRight, ArrowUpRight, Check, Star,
   Shield, ChevronDown, ChevronLeft, ChevronRight, Quote, Copy, Palette, Bot, Sparkles, ShoppingBag,
-  Mail, User, Layers, DollarSign, MessageSquare, Send, Lock, Globe, BarChart3, Building, Calendar
+  Send
 } from 'lucide-react';
 import { cn } from './utils/cn';
 import { unsplashSrcSet } from './utils/images';
@@ -1297,16 +1297,6 @@ const JournalSection = () => {
 };
 
 /* ================= Connect ================= */
-const AvailabilityClock = () => {
-  const formatPkt = () => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date()) + ' PKT';
-  const [time, setTime] = useState(formatPkt);
-  useEffect(() => {
-    const id = window.setInterval(() => setTime(formatPkt()), 30000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <span>{time}</span>;
-};
-
 const ConnectSection = () => {
   const [copied, setCopied] = useState(false);
   const [brief, setBrief] = useState('');
@@ -1315,7 +1305,6 @@ const ConnectSection = () => {
   const [company, setCompany] = useState('');
   const [projectType, setProjectType] = useState('');
   const [budget, setBudget] = useState('');
-  const [timeline, setTimeline] = useState('');
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState('');
@@ -1329,41 +1318,6 @@ const ConnectSection = () => {
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeekyqk';
   const copyEmail = () => { navigator.clipboard?.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 2000); };
 
-
-  // Emoji picker + attachments, both inside the brief box. Emoji inserts at
-  // the cursor; attachments are sent with the form (FormData) when present.
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [attachments, setAttachments] = useState<File[]>([]);
-  const [attachError, setAttachError] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const emojiList = ['😊', '👍', '👋', '🙏', '🚀', '💡', '🎉', '✅', '🔥', '💼', '📈', '🎨', '💻', '📱', '🌟', '❤️', '👏', '🤝', '💬', '📅', '⏱', '💰', '✨', '👀'];
-  const insertEmoji = (emoji: string) => {
-    const el = briefRef.current;
-    const start = el?.selectionStart ?? brief.length;
-    const end = el?.selectionEnd ?? brief.length;
-    const next = (brief.slice(0, start) + emoji + brief.slice(end)).slice(0, 2500);
-    setBrief(next);
-    setShowEmojiPicker(false);
-    window.setTimeout(() => {
-      el?.focus();
-      const pos = Math.min(start + emoji.length, 2500);
-      el?.setSelectionRange(pos, pos);
-    }, 0);
-  };
-  const handleFiles = (files: FileList | null) => {
-    if (!files) return;
-    const next = [...attachments];
-    let error = '';
-    for (const file of Array.from(files)) {
-      if (next.length >= 5) { error = 'Maximum 5 files.'; break; }
-      if (file.size > 10 * 1024 * 1024) { error = file.name + ' is over 10 MB and was skipped.'; continue; }
-      next.push(file);
-    }
-    setAttachments(next);
-    setAttachError(error);
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
-
   // Build the inquiry text once, so submit + copy-to-clipboard stay identical.
   const inquiryText = [
     'Name: ' + name.trim(),
@@ -1371,7 +1325,6 @@ const ConnectSection = () => {
     'Company / Brand: ' + (company.trim() || 'Not specified'),
     'Project type: ' + (projectType || 'Not specified'),
     'Estimated budget: ' + (budget || 'Not specified'),
-    'Timeline: ' + (timeline || 'Not specified'),
     '',
     brief.trim(),
   ].join('\n');
@@ -1389,12 +1342,7 @@ const ConnectSection = () => {
       formData.append('_subject', 'Project inquiry' + (projectType ? ': ' + projectType : '') + ' - ' + name.trim());
       formData.append('projectType', projectType || 'Not specified');
       formData.append('budget', budget || 'Not specified');
-      formData.append('timeline', timeline || 'Not specified');
-      const messageText = attachments.length
-        ? inquiryText + '\n\nAttached files: ' + attachments.map((file) => file.name).join(', ')
-        : inquiryText;
-      formData.append('message', messageText);
-      attachments.forEach((file) => formData.append('attachment', file));
+      formData.append('message', inquiryText);
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         body: formData,
@@ -1435,76 +1383,58 @@ const ConnectSection = () => {
   }, []);
   return (
     <section id="connect" className="cv-auto relative bg-[#0a0a0a] pt-20 pb-32 lg:pt-24 lg:pb-40 overflow-hidden min-h-screen flex flex-col justify-center">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="inline-flex max-w-full flex-wrap items-center gap-x-7 gap-y-2 rounded-2xl border border-white/20 bg-[#3A373E]/40 backdrop-blur-xl px-5 py-3 mb-10">
-            <p className="font-['Syne'] font-bold text-white text-[20px] leading-tight">THE JIMMY LAB</p>
-            <p className="font-mono text-[12px] text-white/60 whitespace-nowrap"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.7)]" /><span className="text-[#22c55e] font-semibold">Online</span></span><span className="text-white/30 mx-2">|</span><AvailabilityClock /></p>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#3A373E] px-4 py-2 font-mono text-[12px] text-white whitespace-nowrap"><BarChart3 className="w-3.5 h-3.5 text-white/70" /> Average response time: 1 hour</span>
+      <div className="max-w-[720px] mx-auto px-6 sm:px-10 w-full">
+        <div className="text-center">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5 flex items-center justify-center gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />Contact</p>
+          <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.</span></h2>
+          <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[520px] mx-auto">Tell us about your project and we'll reach out directly.</p>
+          <div className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#ff6b35]/30 bg-[#ff6b35]/[0.07] px-4 py-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b35] animate-pulse shrink-0" />
+            <span className="font-mono text-[12px] text-[#ff6b35] tracking-tight whitespace-nowrap">Accepting projects</span>
+          </div>
         </div>
-        <div className="grid lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-16 lg:gap-20 items-start">
-          <div className="flex flex-col">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5 flex items-center gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />Contact</p>
-            <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.</span></h2>
-            <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[400px]">One team, end to end. From first sketch to shipped product, the same people carry your project all the way.</p>
-            <div className="mt-7 self-start inline-flex items-center gap-2.5 rounded-full border border-[#ff6b35]/30 bg-[#ff6b35]/[0.07] px-4 py-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b35] animate-pulse shrink-0" />
-              <span className="font-mono text-[12px] text-[#ff6b35] tracking-tight whitespace-nowrap">Accepting projects</span>
-            </div>
-            <div className="mt-10">
-              <div className="flex items-center gap-2.5">
-                <a href={'mailto:' + email} className="inline-flex items-center gap-2 text-[15px] text-white hover:text-[#ff6b35] transition-colors"><Mail className="w-4 h-4 shrink-0 text-white/50" /><span>{displayEmail}</span></a>
-                <button onClick={copyEmail} aria-label="Copy email address" className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-white/[0.12] bg-white/[0.06] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all shrink-0">{copied ? <Check className="w-3.5 h-3.5 text-[#ff6b35]" /> : <Copy className="w-3.5 h-3.5" />}</button>
-              </div>
-              <div className="mt-3"><a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="btn-fiverr"><span>Hire on Fiverr</span><ArrowUpRight className="w-4 h-4" /></a></div>
-            </div>
-            <div className="w-full mt-12 p-6 rounded-2xl bg-white/5 border border-white/15 relative overflow-hidden group select-none">
-              <div className="absolute inset-0 opacity-[0.07] pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)', backgroundSize: '14px 14px' }} />
-              <div className="absolute right-6 top-6 flex items-center justify-center"><span className="absolute w-6 h-6 rounded-full bg-[#ff6b35]/20 animate-ping"></span><span className="relative w-2.5 h-2.5 rounded-full bg-[#ff6b35] shadow-[0_0_10px_rgba(255,107,53,0.6)]"></span></div>
-              <h3 className="relative text-lg font-['Syne'] font-bold text-white mb-2 flex items-center gap-2.5"><Globe className="w-5 h-5 text-[#ff6b35]" /> Working Globally</h3>
-              <p className="relative text-xs text-white/70 leading-relaxed font-light">Includes USA, UK, Europe, the Gulf, Australia, Canada and more.</p>
-            </div>
+        <div className="mt-14 text-left">
+          <div className="flex items-stretch gap-3 mb-8">
+            <span className="w-1 rounded-full shrink-0" style={{ backgroundColor: '#ffffff' }} />
+            <h3 className="font-['Syne'] text-[26px] font-bold text-white leading-tight">Send a Project Inquiry</h3>
           </div>
-          <div className="connect-card rounded-2xl bg-[#3A373E]/40 backdrop-blur-xl border border-white/[0.08] p-8 sm:p-10">
-            <div className="flex items-stretch gap-3 mb-8">
-              <span className="w-1 rounded-full shrink-0" style={{ backgroundColor: '#ffffff' }} />
-              <div>
-                <h3 className="font-['Syne'] text-[26px] font-bold text-white leading-tight">Send a Project Inquiry</h3>
-                <p className="text-white/60 text-[14px] leading-relaxed mt-1.5">Tell us about your project and we'll get back to you shortly.</p>
-              </div>
+          <form className="space-y-6" onSubmit={submitInquiry}>
+            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Name <span className="text-[#ff5a4e]">*</span></label><input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] px-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div>
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Email <span className="text-[#ff5a4e]">*</span></label><input type="email" required value={senderEmail} onChange={(e) => setSenderEmail(e.target.value)} placeholder="john@example.com" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] px-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div>
             </div>
-            <form className="space-y-6" onSubmit={submitInquiry}>
-              <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
-                <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Name <span className="text-[#ff5a4e]">*</span></label><div className="relative"><User className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
-                <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Email <span className="text-[#ff5a4e]">*</span></label><div className="relative"><Mail className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="email" required value={senderEmail} onChange={(e) => setSenderEmail(e.target.value)} placeholder="john@example.com" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
+            <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Company / Brand</label><input type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Your company or brand name" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] px-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div>
+            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Project Type</label><select value={projectType} onChange={(e) => setProjectType(e.target.value)} aria-label="Project Type" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] px-4 text-[14px] text-white focus:border-[#ff6b35]/60 focus:outline-none transition-colors cursor-pointer"><option value="" disabled>Select a project type</option><option>Animation & Creative Development</option><option>Web Design & UI/UX</option><option>Website Redesign</option><option>Graphic Design</option><option>Logo Design</option><option>Branding & Visual Identity</option><option>Frontend Development</option><option>Backend Development</option><option>Full-Stack Development</option><option>Web Application / SaaS Development</option><option>E-Commerce Development</option><option>3D & Interactive Experiences</option><option>Product Configurators</option><option>Mobile App Development</option><option>Integration & Automation</option><option>SEO & Website Optimization</option><option>Website / Application Upgrade</option><option>Legacy Technology / Stack Migration</option><option>Maintenance & Technical Support</option><option>Code Review & Technical Audit</option><option>1:1 Consultation / Strategy</option><option>1:1 Learning / Training</option><option>Not Sure - Help Me Choose</option><option>Other</option></select></div>
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Estimated Budget</label><select value={budget} onChange={(e) => setBudget(e.target.value)} aria-label="Estimated Budget" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] px-4 text-[14px] text-white focus:border-[#ff6b35]/60 focus:outline-none transition-colors cursor-pointer"><option value="" disabled>Select a budget range</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$5,000</option><option>$5,000–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option></select></div>
+            </div>
+            <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Tell us about the project <span className="text-[#ff5a4e]">*</span></label><textarea ref={briefRef} value={brief} onChange={(e) => setBrief(e.target.value)} rows={5} required maxLength={2500} placeholder="Project overview, goals, timelines, etc..." className="w-full rounded-md bg-[#1a1a1a] border border-white/[0.08] px-4 py-3.5 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors resize-y min-h-[140px] leading-relaxed" /></div>
+            <button type="submit" disabled={sending} className="w-full h-[52px] mt-2 rounded-md bg-white text-[15px] font-semibold text-[#0a0a0a] hover:bg-white/90 transition-all shadow-[0_0_28px_rgba(255,255,255,0.12)] disabled:opacity-60 inline-flex items-center justify-center gap-2"><Send className="w-4 h-4" />{sending ? 'Sending…' : 'Send an Inquiry →'}</button>
+            {sent && (
+              <div className="rounded-md border border-white/10 bg-white/5 p-4">
+                <p className="text-white text-[14px] font-semibold">Inquiry sent successfully.</p>
+                <p className="text-white/60 text-[13px] leading-relaxed mt-1">Thank you. We will get back within one business day.</p>
               </div>
-              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Company / Brand</label><div className="relative"><Building className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Your company or brand name" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
-              <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
-                <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">Project Type</label><div className="relative"><Layers className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={projectType} onChange={(e) => setProjectType(e.target.value)} aria-label="Project Type" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a project type</option><option>Animation & Creative Development</option><option>Web Design & UI/UX</option><option>Website Redesign</option><option>Graphic Design</option><option>Logo Design</option><option>Branding & Visual Identity</option><option>Frontend Development</option><option>Backend Development</option><option>Full-Stack Development</option><option>Web Application / SaaS Development</option><option>E-Commerce Development</option><option>3D & Interactive Experiences</option><option>Product Configurators</option><option>Mobile App Development</option><option>Integration & Automation</option><option>SEO & Website Optimization</option><option>Website / Application Upgrade</option><option>Legacy Technology / Stack Migration</option><option>Maintenance & Technical Support</option><option>Code Review & Technical Audit</option><option>1:1 Consultation / Strategy</option><option>1:1 Learning / Training</option><option>Not Sure - Help Me Choose</option><option>Other</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
-                <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">Estimated Budget</label><div className="relative"><DollarSign className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={budget} onChange={(e) => setBudget(e.target.value)} aria-label="Estimated Budget" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a budget range</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$5,000</option><option>$5,000–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
+            )}
+            {sendError && (
+              <div className="rounded-md border border-white/10 bg-white/5 p-4">
+                <p className="text-white text-[14px] font-semibold">{sendError}</p>
+                <button type="button" onClick={copyInquiry} className="mt-3 inline-flex items-center gap-2 rounded-md border border-white/[0.12] bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all"><Copy className="w-3.5 h-3.5" />{inquiryCopied ? 'Copied!' : 'Copy Inquiry'}</button>
               </div>
-              <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">When do you want to start?</label><div className="relative"><Calendar className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={timeline} onChange={(e) => setTimeline(e.target.value)} aria-label="When do you want to start?" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a timeline</option><option>As soon as possible</option><option>Within 1 month</option><option>1–3 months</option><option>3+ months</option><option>Just exploring</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
-              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Tell us about the project <span className="text-[#ff5a4e]">*</span></label><div className="relative rounded-md border border-white/[0.08] bg-[#1a1a1a] px-4 py-3.5 focus-within:border-[#ff6b35]/60 transition-colors"><MessageSquare className="pointer-events-none absolute left-4 top-4 w-[18px] h-[18px] text-white/40" /><textarea ref={briefRef} value={brief} onChange={(e) => setBrief(e.target.value)} rows={5} required maxLength={2500} placeholder="Project overview, goals, timelines, etc..." className="w-full bg-transparent border-0 pl-8 pr-0 py-0 text-[14px] text-white placeholder-white/25 focus:outline-none resize-y min-h-[140px] leading-relaxed" /><div className="mt-1.5 text-right font-mono text-[11px] text-white/60">{brief.length} / 2500</div><div className="relative mt-2 pt-2.5 border-t border-white/[0.06] flex items-center gap-2"><button type="button" onClick={() => setShowEmojiPicker((v) => !v)} aria-label="Add emoji" className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[16px] text-white/60 hover:text-white hover:bg-white/10 transition-all">😊</button><button type="button" onClick={() => fileInputRef.current?.click()} aria-label="Attach a file" className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[16px] text-white/60 hover:text-white hover:bg-white/10 transition-all">📎</button><input ref={fileInputRef} type="file" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />{showEmojiPicker && (<div className="absolute bottom-full left-0 mb-2 z-20 grid grid-cols-8 gap-1 rounded-lg border border-white/15 bg-[#3A373E] p-2 shadow-xl">{emojiList.map((emoji) => (<button key={emoji} type="button" onClick={() => insertEmoji(emoji)} className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[18px] hover:bg-white/10 transition-all">{emoji}</button>))}</div>)}</div>{attachments.length > 0 && (<div className="mt-2.5 flex flex-wrap gap-2">{attachments.map((file, i) => (<span key={file.name + i} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] text-white/70">{file.name} ({(file.size / 1024).toFixed(0)} KB)<button type="button" onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))} aria-label={'Remove ' + file.name} className="text-white/50 hover:text-white">×</button></span>))}</div>)}{attachError && (<p className="mt-2 text-[12px] text-[#ff5a4e]">{attachError}</p>)}</div></div>
-              <button type="submit" disabled={sending} className="w-full h-[52px] mt-2 rounded-md bg-white text-[15px] font-semibold text-[#0a0a0a] hover:bg-white/90 transition-all shadow-[0_0_28px_rgba(255,255,255,0.12)] disabled:opacity-60 inline-flex items-center justify-center gap-2"><Send className="w-4 h-4" />{sending ? 'Sending…' : 'Send an Inquiry →'}</button>
-              <p className="text-white/60 text-[13px] leading-relaxed flex items-center justify-center gap-2"><Lock className="w-3.5 h-3.5 text-white/50" /> Your information is secure and will never be shared.</p>
-              {sent && (
-                <div className="rounded-md border border-white/10 bg-white/5 p-4">
-                  <p className="text-white text-[14px] font-semibold">Inquiry sent successfully.</p>
-                  <p className="text-white/60 text-[13px] leading-relaxed mt-1">Thank you. We will get back within one business day.</p>
-                </div>
-              )}
-              {sendError && (
-                <div className="rounded-md border border-white/10 bg-white/5 p-4">
-                  <p className="text-white text-[14px] font-semibold">{sendError}</p>
-                  <button type="button" onClick={copyInquiry} className="mt-3 inline-flex items-center gap-2 rounded-md border border-white/[0.12] bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all"><Copy className="w-3.5 h-3.5" />{inquiryCopied ? 'Copied!' : 'Copy Inquiry'}</button>
-                </div>
-              )}
-            </form>
-          </div>
+            )}
+          </form>
+        </div>
+        <div className="mt-10 flex items-center justify-center gap-3 text-[13px] text-white/60 flex-wrap">
+          <a href={'mailto:' + email} className="hover:text-white transition-colors">{displayEmail}</a>
+          <button onClick={copyEmail} aria-label="Copy email address" className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-white/[0.12] bg-white/[0.06] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all shrink-0">{copied ? <Check className="w-3.5 h-3.5 text-[#ff6b35]" /> : <Copy className="w-3.5 h-3.5" />}</button>
+          <span className="text-white/30" aria-hidden="true">·</span>
+          <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-[#ff6b35] transition-colors">Hire on Fiverr <ArrowUpRight className="w-3.5 h-3.5" /></a>
         </div>
       </div>
     </section>
   );
 };
+
 
 /* ================= Footer ================= */
 const Footer = () => (
