@@ -86,7 +86,7 @@ export default function PricingPage() {
       <main>
         <section className="relative py-20 md:py-24 overflow-hidden border-b-2 border-[#ff6b35]/30">
           <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-4">Pricing</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-4 flex items-center justify-center gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />Pricing</p>
             <h1 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-6">Simple pricing, no surprises.</h1>
             <p className="text-white/70 text-base leading-relaxed max-w-2xl mx-auto">Three packages, each with a starting price. Pick the one that fits, and we quote the exact price for your scope before any work starts. Anything bigger or custom is quoted individually.</p>
           </div>

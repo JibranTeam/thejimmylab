@@ -70,6 +70,7 @@ export default function TopicPage({ topic }: { topic: Topic }) {
                 transition={{ duration: 0.55 }}
                 className="inline-flex items-center gap-3 mb-7"
               >
+                <span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />
                 <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${topic.color}22` }}>
                   <topic.icon className="w-7 h-7" style={{ color: topic.color }} />
                 </div>

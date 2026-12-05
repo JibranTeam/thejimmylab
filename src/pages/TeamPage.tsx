@@ -75,7 +75,7 @@ export default function TeamPage() {
             className="flex flex-col md:flex-row md:items-end justify-between gap-6"
           >
             <div className="max-w-xl">
-              <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">// Operators</div>
+              <div className="flex items-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">// Operators</div></div>
               <h1 className="font-['Syne'] text-4xl md:text-6xl font-bold tracking-tight text-white leading-[1.05]">The <span className="gradient-text">collective</span></h1>
               <p className="text-white/70 mt-5 max-w-md leading-relaxed text-[15px]">A senior in-house team of strategists, designers, engineers and AI operators, carrying every project from first sketch to shipped product.</p>
             </div>
@@ -121,7 +121,7 @@ export default function TeamPage() {
             transition={{ duration: 0.5 }}
             className="text-center max-w-2xl mx-auto mb-12"
           >
-            <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 tracking-widest uppercase backdrop-blur-sm bg-white/5">How we operate</div>
+            <div className="flex items-center justify-center gap-3 mb-4"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">How we operate</div></div>
             <h2 className="font-['Syne'] text-3xl md:text-4xl font-bold tracking-tight text-white leading-[1.05]">Small team. <span className="gradient-text">Full ownership.</span></h2>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-6">

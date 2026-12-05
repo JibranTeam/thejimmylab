@@ -37,6 +37,7 @@ const TermsPage = lazyRetry(() => import('./pages/TermsPage'));
 const IntegrationsPage = lazyRetry(() => import('./pages/IntegrationsPage'));
 const PricingPage = lazyRetry(() => import('./pages/PricingPage'));
 import { PageTransition } from './components/PageTransition';
+import WhereWeWorkMap from './components/WhereWeWorkMap';
 import { CornerTicks } from './components/CornerTicks';
 import { services as serviceData, getServiceBySlug } from './data/services';
 import { locations, getLocationBySlug } from './data/locations';
@@ -455,7 +456,7 @@ const HeroSection = () => {
 
       <div className="relative z-10 w-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14 pt-32 pb-20">
         <p className="eyebrow normal-case mb-7 flex items-center gap-3 text-white/55">
-          <span className="hidden sm:inline-block h-px w-10 bg-white/25" aria-hidden="true" />
+          <span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />
           <span>( Digital Experience Studio - Est. 2013 )</span>
         </p>
         <h1 className="hero-title text-white mb-9">
@@ -661,7 +662,7 @@ const ModesSection = () => {
         />
       </div>
       <div className="modes-layout-container">
-        <div className="modes-col-left"><h2 className="modes-vertical-heading">MODES</h2></div>
+        <div className="modes-col-left gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><h2 className="modes-vertical-heading">MODES</h2></div>
         <div className="modes-col-right">
           <div tabIndex={0} role="group" aria-label="Modes carousel" onMouseDown={(e) => onDown(e.clientX)} onMouseUp={(e) => onUp(e.clientX)} onTouchStart={(e) => onDown(e.touches[0].clientX)} onTouchEnd={(e) => onUp(e.changedTouches[0].clientX)} onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }} className="w-full h-[680px] flex items-center justify-center relative z-10 cursor-grab active:cursor-grabbing select-none outline-none" style={{ perspective: '1250px', transformStyle: 'preserve-3d', touchAction: 'pan-y' }}>
             {modes.map((m, i) => {
@@ -745,7 +746,7 @@ const PartnersSection = () => {
       <div className="absolute inset-0 pointer-events-none z-0" style={{ background: 'linear-gradient(transparent, rgba(7,15,26,0.85))' }} />
       <div className="container mx-auto px-3 sm:px-4 relative z-10 mb-8 sm:mb-12">
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Key Clients</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Key Clients</div></div>
           <h2 className="font-['Syne'] text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 sm:mb-6 tracking-tight leading-[1.05]">Trusted by industry leaders<br className="hidden md:block" /><span className="text-white/60"> to deliver excellence.</span></h2>
         </div>
       </div>
@@ -776,7 +777,7 @@ const AboutSection = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="about-content">
-            <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">About Us</div>
+            <div className="flex items-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">About Us</div></div>
             <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-6">We're a Team of <span className="gradient-text">Digital Craftsmen</span></h2>
             <p className="text-white/70 text-base leading-relaxed mb-4">Founded in 2013, THE JIMMY LAB is a digital agency specializing in web development, web design, interactive experiences, animation, and custom digital solutions.</p>
             <p className="text-white/70 text-base leading-relaxed mb-4">One team, end to end, in-house. From first sketch to shipped product, the same people carry your project all the way.</p>
@@ -911,7 +912,7 @@ const ServicesSection = () => {
       </div>
       <div className="max-w-7xl mx-auto px-6">
         <div className="service-title text-center mb-8">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Services</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Services</div></div>
           <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-4">Solutions for Every <span className="gradient-text">Digital Need</span></h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">From concept to launch, we provide web development, design, mobile app, e-commerce and SEO services for businesses in the USA, UK, Europe, the Gulf, Australia and Canada that drive results.</p>
         </div>
@@ -1035,7 +1036,7 @@ const PortfolioSection = () => {
     <section id="portfolio" ref={sectionRef} className="relative py-20 lg:py-24 bg-[#3A373E] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Work</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Work</div></div>
           <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-4">Featured <span className="gradient-text">Projects</span></h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">Explore our latest work and see how we bring ideas to life.</p>
         </div>
@@ -1084,7 +1085,7 @@ const OurProcessSection = () => {
       <div className="absolute bottom-0 left-1/4 w-[700px] h-[400px] bg-[#00d4aa]/5 blur-[100px] rounded-full pointer-events-none" />
       <div className="relative z-10">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 mb-10 lg:mb-14">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Process</div>
+          <div className="flex items-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Process</div></div>
           <h2 id="approach-heading" className="font-['Syne'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.05]">Architect<span className="text-white/60">.</span> Build<span className="text-white/60">.</span> <span className="gradient-text">Accelerate.</span></h2>
           <p className="mt-5 font-['Syne'] text-xl sm:text-2xl font-bold tracking-tight text-white">Plan<span className="text-[#ff6b35]">.</span> Develop<span className="text-[#ff6b35]">.</span> Launch<span className="text-[#ff6b35]">.</span> Maintain<span className="text-[#ff6b35]">.</span></p>
           <p className="mt-4 max-w-2xl text-white/55 text-lg leading-relaxed">A proven three-phase system that takes you from idea to launch, without chaos, delays, or guesswork.</p>
@@ -1147,7 +1148,7 @@ const TestimonialsSection = () => {
       <div className="absolute bottom-0 right-0 w-[700px] h-[500px] bg-[#00d4aa]/[0.03] blur-[100px] rounded-full pointer-events-none" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 lg:mb-20">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Testimonials</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Testimonials</div></div>
           <h2 className="font-['Syne'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-5">Good Work <span className="gradient-text">Speaks for Itself.</span></h2>
           <p className="max-w-2xl mx-auto text-lg text-white/60 leading-relaxed">Real words from real Fiverr buyers, quoted exactly as written, unedited.</p>
         </div>
@@ -1201,7 +1202,7 @@ const FAQSection = () => {
     <section id="faq" className="relative py-20 lg:py-24 bg-[#070f1a] overflow-hidden min-h-screen flex flex-col justify-center">
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">FAQ</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">FAQ</div></div>
           <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-4">Frequently Asked <span className="gradient-text">Questions</span></h2>
         </div>
         <div className="space-y-4">
@@ -1240,7 +1241,7 @@ const JournalSection = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mb-16">
           <div className="flex flex-col max-w-xl">
-            <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Journal</div>
+            <div className="flex items-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Journal</div></div>
             <h2 className="font-['Syne'] text-3xl md:text-4xl lg:text-[42px] font-bold leading-[1.05] tracking-tight text-white mb-4">Perspectives on design &amp; <span className="gradient-text">engineering.</span></h2>
             <p className="text-[15px] leading-relaxed text-white/60 max-w-[520px]">Stay updated with our research, notes, and technical findings on frontend performance and interactive motion.</p>
           </div>
@@ -1442,8 +1443,8 @@ const ConnectSection = () => {
         </div>
         <div className="grid lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-16 lg:gap-20 items-start">
           <div className="flex flex-col">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5">Contact<span className="block w-10 h-[2px] mt-2" style={{ backgroundColor: '#ff6b35' }} /></p>
-            <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.<span className="inline-block w-[0.14em] h-[0.14em] rounded-full bg-[#22c55e] ml-[0.08em]" /></span></h2>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5 flex items-center gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />Contact</p>
+            <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.</span></h2>
             <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[400px]">One team, end to end. From first sketch to shipped product, the same people carry your project all the way.</p>
             <div className="mt-7 self-start inline-flex items-center gap-2.5 rounded-full border border-[#ff6b35]/30 bg-[#ff6b35]/[0.07] px-4 py-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b35] animate-pulse shrink-0" />
@@ -1465,7 +1466,7 @@ const ConnectSection = () => {
           </div>
           <div className="connect-card rounded-2xl bg-[#3A373E]/40 backdrop-blur-xl border border-white/[0.08] p-8 sm:p-10">
             <div className="flex items-stretch gap-3 mb-8">
-              <span className="w-1 rounded-full shrink-0" style={{ backgroundColor: '#ff6b35' }} />
+              <span className="w-1 rounded-full shrink-0" style={{ backgroundColor: '#ffffff' }} />
               <div>
                 <h3 className="font-['Syne'] text-[26px] font-bold text-white leading-tight">Send a Project Inquiry</h3>
                 <p className="text-white/60 text-[14px] leading-relaxed mt-1.5">Tell us about your project and we'll get back to you shortly.</p>
@@ -1561,17 +1562,7 @@ const Footer = () => (
           </ul>
         </div>
       </div>
-      <div id="locations" className="pt-8 border-t border-white/10 mb-8">
-        <p className="text-white/60 text-sm leading-relaxed">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mr-3">Where we work</span>
-          Serving clients worldwide,{' '}
-          {locations.map((l, i) => (
-            <span key={l.slug}>
-              {i > 0 && <span className="text-white/30"> · </span>}
-              <a href={'/locations/' + l.slug} className="text-white/60 hover:text-[#ff6b35] transition-colors">{({ usa: 'USA', uk: 'UK', uae: 'UAE', australia: 'Australia', canada: 'Canada' } as Record<string, string>)[l.slug] || l.slug}</a>
-            </span>
-          ))}
-        </p>
+      <div className="pt-8 border-t border-white/10 mb-8">
         <p className="text-white/60 text-sm leading-relaxed mt-3">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mr-3">Industries</span>
           {industries.map((t, i) => (
@@ -1612,6 +1603,7 @@ const HomePage = () => {
       <TestimonialsSection />
       <FAQSection />
       <JournalSection />
+      <WhereWeWorkMap />
       <ConnectSection />
       </main>
       <Footer />
@@ -1734,9 +1726,8 @@ function App() {
   // at the arbitrary scroll position the user happened to be at (which left
   // the section halfway up or halfway down). The browser Back and the
   // in-page "Back to ..." links both use this same centred landing, so the
-  // two ways back agree. (The footer "Where we work" block is the one
-  // exception: it is the last thing on the page, so it can only be centred
-  // as far as the page allows - it lands at the bottom, fully visible.)
+  // two ways back agree. (The "Where we work" map section carries
+  // id="locations" and is a full section, so it centres like the others.)
   //
   // This is a layout effect, not a plain effect, on purpose. The old
   // effect ran after paint and waited for layout, so a Back to the footer
