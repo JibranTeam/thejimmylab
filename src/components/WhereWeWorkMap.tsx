@@ -3,7 +3,13 @@
 // in the site's single orange #ff6b35, no country names on the map. Hover
 // shows a small name tooltip; click selects a country (white border) and
 // updates the detail card below the map. USA is selected by default.
-import { useEffect, useRef, useState } from 'react';
+//
+// Interaction is React event delegation on the wrap div: the SVG is injected
+// as static markup with dangerouslySetInnerHTML, so the handlers live on the
+// real React-rendered container and resolve the zone with
+// e.target.closest('.zone'). No native listeners are attached to the injected
+// nodes, so re-renders can never detach them.
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { WHERE_WE_WORK_MAP_SVG } from './whereWeWorkMapSvg';
 
 type Country = {
@@ -106,83 +112,82 @@ type Tip = { text: string; x: number; y: number; show: boolean };
 
 export default function WhereWeWorkMap() {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const tipRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<string>('usa');
   const [tip, setTip] = useState<Tip>({ text: '', x: 0, y: 0, show: false });
   const [swapKey, setSwapKey] = useState(0);
 
-  // The SVG is injected as static markup, so wire the zone listeners by hand.
-  useEffect(() => {
+  // Resolve the clicked/hovered/focused zone from the event target. The SVG
+  // is injected markup, so the target is a path (or the zone group itself);
+  // closest('.zone') walks up to the zone. Returns null for clicks on the
+  // ocean, the legend, or any non-highlighted area.
+  const zoneFromTarget = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return null;
+    const z = target.closest('.zone');
+    if (!z) return null;
+    const id = z.getAttribute('data-id') || '';
+    if (!COUNTRIES[id]) return null;
+    return { id, el: z as unknown as SVGGElement };
+  };
+
+  const tipPos = (clientX: number, clientY: number) => {
     const wrap = wrapRef.current;
-    if (!wrap) return;
-    const zones = Array.from(wrap.querySelectorAll<SVGGElement>('.zone'));
-    const cleanups: Array<() => void> = [];
+    if (!wrap) return { x: 0, y: 0 };
+    const rect = wrap.getBoundingClientRect();
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  };
 
-    const showTip = (text: string, x: number, y: number) => {
-      const w = wrap.clientWidth;
-      const cx = Math.max(52, Math.min(w - 52, x));
-      const cy = Math.max(38, y);
-      setTip({ text, x: cx, y: cy, show: true });
-    };
-    const hideTip = () => setTip((t) => ({ ...t, show: false }));
-    const tipPos = (e: PointerEvent | MouseEvent) => {
-      const rect = wrap.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    };
-    const zoneCenter = (z: SVGGElement) => {
-      const rect = wrap.getBoundingClientRect();
-      const b = z.getBoundingClientRect();
-      return { x: b.left - rect.left + b.width / 2, y: b.top - rect.top };
-    };
+  const zoneCenter = (z: SVGGElement) => {
+    const wrap = wrapRef.current;
+    if (!wrap) return { x: 0, y: 0 };
+    const rect = wrap.getBoundingClientRect();
+    const b = z.getBoundingClientRect();
+    return { x: b.left - rect.left + b.width / 2, y: b.top - rect.top };
+  };
 
-    zones.forEach((z) => {
-      const id = z.getAttribute('data-id') || '';
-      if (!COUNTRIES[id]) return;
-      const label = COUNTRIES[id].name;
-      const onClick = (e: PointerEvent) => {
-        setSelected(id);
-        setSwapKey((k) => k + 1);
-        const p = e.clientX ? tipPos(e) : zoneCenter(z);
-        showTip(label, p.x, p.y);
-      };
-      const onKey = (e: KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setSelected(id);
-          setSwapKey((k) => k + 1);
-        }
-      };
-      const onEnter = (e: PointerEvent) => {
-        const p = e.clientX ? tipPos(e) : zoneCenter(z);
-        showTip(label, p.x, p.y);
-      };
-      const onMove = (e: PointerEvent) => {
-        const p = tipPos(e);
-        showTip(label, p.x, p.y);
-      };
-      const onFocus = () => {
-        const p = zoneCenter(z);
-        showTip(label, p.x, p.y);
-      };
-      z.addEventListener('click', onClick as EventListener);
-      z.addEventListener('keydown', onKey as EventListener);
-      z.addEventListener('pointerenter', onEnter as EventListener);
-      z.addEventListener('pointermove', onMove as EventListener);
-      z.addEventListener('pointerleave', hideTip as EventListener);
-      z.addEventListener('focus', onFocus as EventListener);
-      z.addEventListener('blur', hideTip as EventListener);
-      cleanups.push(() => {
-        z.removeEventListener('click', onClick as EventListener);
-        z.removeEventListener('keydown', onKey as EventListener);
-        z.removeEventListener('pointerenter', onEnter as EventListener);
-        z.removeEventListener('pointermove', onMove as EventListener);
-        z.removeEventListener('pointerleave', hideTip as EventListener);
-        z.removeEventListener('focus', onFocus as EventListener);
-        z.removeEventListener('blur', hideTip as EventListener);
-      });
-    });
-    return () => cleanups.forEach((fn) => fn());
-  }, []);
+  const showTip = (text: string, x: number, y: number) => {
+    const w = wrapRef.current?.clientWidth ?? 0;
+    const cx = Math.max(52, Math.min(w - 52, x));
+    const cy = Math.max(38, y);
+    setTip({ text, x: cx, y: cy, show: true });
+  };
+  // Returning the same state object when already hidden lets React bail out,
+  // so pointer moves over the ocean do not re-render on every pixel.
+  const hideTip = () => setTip((t) => (t.show ? { ...t, show: false } : t));
+
+  const selectZone = (id: string) => {
+    setSelected(id);
+    setSwapKey((k) => k + 1);
+  };
+
+  const handleClick = (e: MouseEvent) => {
+    const z = zoneFromTarget(e.target);
+    if (!z) return;
+    selectZone(z.id);
+    const p = e.clientX ? tipPos(e.clientX, e.clientY) : zoneCenter(z.el);
+    showTip(COUNTRIES[z.id].name, p.x, p.y);
+  };
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const z = zoneFromTarget(e.target);
+    if (!z) return;
+    e.preventDefault();
+    selectZone(z.id);
+    const p = zoneCenter(z.el);
+    showTip(COUNTRIES[z.id].name, p.x, p.y);
+  };
+
+  const handlePointerMove = (e: PointerEvent) => {
+    const z = zoneFromTarget(e.target);
+    if (!z) {
+      hideTip();
+      return;
+    }
+    const p = tipPos(e.clientX, e.clientY);
+    showTip(COUNTRIES[z.id].name, p.x, p.y);
+  };
+
+  const handlePointerLeave = () => hideTip();
 
   // Keep the white selected border on exactly the selected zone.
   useEffect(() => {
@@ -210,14 +215,21 @@ export default function WhereWeWorkMap() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="www-map-wrap" ref={wrapRef} style={{ marginTop: 'clamp(24px,3.5vw,38px)' }}>
+        <div
+          className="www-map-wrap"
+          ref={wrapRef}
+          style={{ marginTop: 'clamp(24px,3.5vw,38px)' }}
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+        >
           <div dangerouslySetInnerHTML={{ __html: WHERE_WE_WORK_MAP_SVG }} />
           <div className="www-map-legend" aria-hidden="true">
             <span><i className="www-swatch www-swatch-hl" />Where we have worked, click a country</span>
             <span><i className="www-swatch www-swatch-other" />Rest of the world</span>
           </div>
           <div
-            ref={tipRef}
             className={`www-map-tooltip${tip.show ? ' show' : ''}`}
             role="status"
             aria-hidden="true"
