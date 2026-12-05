@@ -662,7 +662,7 @@ const ModesSection = () => {
         />
       </div>
       <div className="modes-layout-container">
-        <div className="modes-col-left gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><h2 className="modes-vertical-heading">MODES</h2></div>
+        <div className="modes-col-left gap-3"><h2 className="modes-vertical-heading">MODES</h2></div>
         <div className="modes-col-right">
           <div tabIndex={0} role="group" aria-label="Modes carousel" onMouseDown={(e) => onDown(e.clientX)} onMouseUp={(e) => onUp(e.clientX)} onTouchStart={(e) => onDown(e.touches[0].clientX)} onTouchEnd={(e) => onUp(e.changedTouches[0].clientX)} onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }} className="w-full h-[680px] flex items-center justify-center relative z-10 cursor-grab active:cursor-grabbing select-none outline-none" style={{ perspective: '1250px', transformStyle: 'preserve-3d', touchAction: 'pan-y' }}>
             {modes.map((m, i) => {
