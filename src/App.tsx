@@ -456,7 +456,7 @@ const HeroSection = () => {
 
       <div className="relative z-10 w-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14 pt-32 pb-20">
         <p className="eyebrow normal-case mb-7 flex items-center gap-3 text-white/55">
-          <span className="hidden sm:inline-block h-px w-10 bg-white/25" aria-hidden="true" />
+          <span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />
           <span>( Digital Experience Studio - Est. 2013 )</span>
         </p>
         <h1 className="hero-title text-white mb-9">
@@ -662,7 +662,7 @@ const ModesSection = () => {
         />
       </div>
       <div className="modes-layout-container">
-        <div className="modes-col-left"><h2 className="modes-vertical-heading">MODES</h2></div>
+        <div className="modes-col-left gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><h2 className="modes-vertical-heading">MODES</h2></div>
         <div className="modes-col-right">
           <div tabIndex={0} role="group" aria-label="Modes carousel" onMouseDown={(e) => onDown(e.clientX)} onMouseUp={(e) => onUp(e.clientX)} onTouchStart={(e) => onDown(e.touches[0].clientX)} onTouchEnd={(e) => onUp(e.changedTouches[0].clientX)} onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }} className="w-full h-[680px] flex items-center justify-center relative z-10 cursor-grab active:cursor-grabbing select-none outline-none" style={{ perspective: '1250px', transformStyle: 'preserve-3d', touchAction: 'pan-y' }}>
             {modes.map((m, i) => {
@@ -746,7 +746,7 @@ const PartnersSection = () => {
       <div className="absolute inset-0 pointer-events-none z-0" style={{ background: 'linear-gradient(transparent, rgba(7,15,26,0.85))' }} />
       <div className="container mx-auto px-3 sm:px-4 relative z-10 mb-8 sm:mb-12">
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Key Clients</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Key Clients</div></div>
           <h2 className="font-['Syne'] text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 sm:mb-6 tracking-tight leading-[1.05]">Trusted by industry leaders<br className="hidden md:block" /><span className="text-white/60"> to deliver excellence.</span></h2>
         </div>
       </div>
@@ -777,7 +777,7 @@ const AboutSection = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="about-content">
-            <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">About Us</div>
+            <div className="flex items-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">About Us</div></div>
             <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-6">We're a Team of <span className="gradient-text">Digital Craftsmen</span></h2>
             <p className="text-white/70 text-base leading-relaxed mb-4">Founded in 2013, THE JIMMY LAB is a digital agency specializing in web development, web design, interactive experiences, animation, and custom digital solutions.</p>
             <p className="text-white/70 text-base leading-relaxed mb-4">One team, end to end, in-house. From first sketch to shipped product, the same people carry your project all the way.</p>
@@ -912,7 +912,7 @@ const ServicesSection = () => {
       </div>
       <div className="max-w-7xl mx-auto px-6">
         <div className="service-title text-center mb-8">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Services</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Services</div></div>
           <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-4">Solutions for Every <span className="gradient-text">Digital Need</span></h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">From concept to launch, we provide web development, design, mobile app, e-commerce and SEO services for businesses in the USA, UK, Europe, the Gulf, Australia and Canada that drive results.</p>
         </div>
@@ -1036,7 +1036,7 @@ const PortfolioSection = () => {
     <section id="portfolio" ref={sectionRef} className="relative py-20 lg:py-24 bg-[#3A373E] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Work</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Work</div></div>
           <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-4">Featured <span className="gradient-text">Projects</span></h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">Explore our latest work and see how we bring ideas to life.</p>
         </div>
@@ -1085,7 +1085,7 @@ const OurProcessSection = () => {
       <div className="absolute bottom-0 left-1/4 w-[700px] h-[400px] bg-[#00d4aa]/5 blur-[100px] rounded-full pointer-events-none" />
       <div className="relative z-10">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 mb-10 lg:mb-14">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Process</div>
+          <div className="flex items-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Process</div></div>
           <h2 id="approach-heading" className="font-['Syne'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.05]">Architect<span className="text-white/60">.</span> Build<span className="text-white/60">.</span> <span className="gradient-text">Accelerate.</span></h2>
           <p className="mt-5 font-['Syne'] text-xl sm:text-2xl font-bold tracking-tight text-white">Plan<span className="text-[#ff6b35]">.</span> Develop<span className="text-[#ff6b35]">.</span> Launch<span className="text-[#ff6b35]">.</span> Maintain<span className="text-[#ff6b35]">.</span></p>
           <p className="mt-4 max-w-2xl text-white/55 text-lg leading-relaxed">A proven three-phase system that takes you from idea to launch, without chaos, delays, or guesswork.</p>
@@ -1148,7 +1148,7 @@ const TestimonialsSection = () => {
       <div className="absolute bottom-0 right-0 w-[700px] h-[500px] bg-[#00d4aa]/[0.03] blur-[100px] rounded-full pointer-events-none" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 lg:mb-20">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Testimonials</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Testimonials</div></div>
           <h2 className="font-['Syne'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-5">Good Work <span className="gradient-text">Speaks for Itself.</span></h2>
           <p className="max-w-2xl mx-auto text-lg text-white/60 leading-relaxed">Real words from real Fiverr buyers, quoted exactly as written, unedited.</p>
         </div>
@@ -1202,7 +1202,7 @@ const FAQSection = () => {
     <section id="faq" className="relative py-20 lg:py-24 bg-[#070f1a] overflow-hidden min-h-screen flex flex-col justify-center">
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">FAQ</div>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">FAQ</div></div>
           <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-4">Frequently Asked <span className="gradient-text">Questions</span></h2>
         </div>
         <div className="space-y-4">
@@ -1241,7 +1241,7 @@ const JournalSection = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mb-16">
           <div className="flex flex-col max-w-xl">
-            <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5">Journal</div>
+            <div className="flex items-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Journal</div></div>
             <h2 className="font-['Syne'] text-3xl md:text-4xl lg:text-[42px] font-bold leading-[1.05] tracking-tight text-white mb-4">Perspectives on design &amp; <span className="gradient-text">engineering.</span></h2>
             <p className="text-[15px] leading-relaxed text-white/60 max-w-[520px]">Stay updated with our research, notes, and technical findings on frontend performance and interactive motion.</p>
           </div>

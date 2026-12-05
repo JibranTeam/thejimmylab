@@ -204,7 +204,7 @@ export default function WhereWeWorkMap() {
     <section id="locations" className="www-map-section relative py-20 lg:py-24 overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col max-w-xl">
-          <div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white mb-4 sm:mb-6 tracking-widest uppercase backdrop-blur-sm bg-white/5 self-start">Where We Work</div>
+          <div className="flex items-center gap-3 mb-4 sm:mb-6 self-start"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Where We Work</div></div>
           <h2 className="font-['Syne'] text-3xl md:text-4xl lg:text-[42px] font-bold leading-[1.05] tracking-tight text-white mb-4">
             Global reach.<br />One team, <span className="gradient-text">five regions.</span>
           </h2>
