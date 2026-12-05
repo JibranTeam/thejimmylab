@@ -774,3 +774,153 @@ section h3 {
     height: 40px !important;
   }
 }
+
+/* ================= Where We Work interactive map =================
+   Ported from the approved concept artifact. Scoped under
+   .www-map-section so none of these names leak into the rest of the site.
+   The map sits open on the page: no background, border or panel around it.
+   The wrap's aspect ratio matches the padded viewBox exactly, so the whole
+   world fits inside with room at every edge: nothing cropped, nothing
+   stretched or compressed. */
+.www-map-section .www-map-wrap {
+  position: relative; width: 100%; aspect-ratio: 1014/405;
+  overflow: visible;
+  background: transparent;
+}
+.www-map-section .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* countries we do not serve: light grey, not interactive */
+.www-map-section .country {
+  fill: #d9dce2;
+  stroke: #26304d;
+  stroke-width: .6;
+  stroke-linejoin: round;
+}
+
+/* countries we have worked in: one orange for all, clickable. They pulse
+   gently with a soft glow so it is obvious they can be clicked; hover
+   brightens, click selects. No names sit on the map, the name appears in
+   the hover tooltip and the card below. */
+.www-map-section .zone { cursor: pointer; outline: none; }
+.www-map-section .served-path {
+  fill: #ff6b35;
+  stroke: #26304d;
+  stroke-width: .7;
+  stroke-linejoin: round;
+  transition: stroke .25s ease, stroke-width .25s ease;
+  animation: wwwHlPulse 2.8s ease-in-out infinite;
+}
+@keyframes wwwHlPulse {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 1px rgba(255,107,53,.35)); }
+  50% { filter: brightness(1.14) drop-shadow(0 0 7px rgba(255,107,53,.95)); }
+}
+.www-map-section .zone:hover .served-path,
+.www-map-section .zone:focus-visible .served-path {
+  animation: none;
+  filter: brightness(1.32) drop-shadow(0 0 8px rgba(255,107,53,1));
+}
+.www-map-section .zone:focus-visible .served-path { stroke: #ff6b35; stroke-width: 1.8; }
+.www-map-section .zone.active .served-path {
+  animation: none;
+  filter: brightness(1.22) drop-shadow(0 0 9px rgba(255,107,53,1));
+  stroke: #ffffff; stroke-width: 2.2;
+}
+.www-map-section .hit { fill: rgba(0,0,0,0); pointer-events: all; }
+
+/* small name tooltip: follows the pointer over a highlighted country */
+.www-map-section .www-map-tooltip {
+  position: absolute; z-index: 6;
+  left: 0; top: 0;
+  padding: 6px 11px;
+  background: rgba(10,12,22,.94);
+  border: 1px solid rgba(255,107,53,.65);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .03em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0; transform: translate(-50%, calc(-100% - 14px)) scale(.96);
+  transition: opacity .15s ease, transform .15s ease;
+  box-shadow: 0 8px 22px rgba(0,0,0,.45);
+}
+.www-map-section .www-map-tooltip.show { opacity: 1; transform: translate(-50%, calc(-100% - 14px)) scale(1); }
+
+/* legend */
+.www-map-section .www-map-legend {
+  position: absolute; right: 14px; bottom: 12px; z-index: 4;
+  display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; justify-content: flex-end;
+  font-size: 11px; font-weight: 700; letter-spacing: .05em; color: #c9ccd6;
+  pointer-events: none;
+}
+.www-map-section .www-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.www-map-section .www-swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.www-map-section .www-swatch-hl { background: #ff6b35; box-shadow: 0 0 8px rgba(255,107,53,.8); }
+.www-map-section .www-swatch-other { background: #d9dce2; border: 1px solid rgba(255,255,255,.28); }
+
+/* region readout card: sits in normal flow BELOW the map, never on top
+   of it, so the map and the card can never overlap. */
+.www-map-section .www-map-detail {
+  position: relative;
+  margin: 20px 0 0;
+  max-width: 560px;
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(20,22,28,.09);
+  border-top: 3px solid #ff6b35;
+  border-radius: 12px;
+  padding: 14px 18px 16px;
+  box-shadow: 0 14px 34px rgba(20,22,28,.16);
+  color: #16181d;
+  pointer-events: auto;
+}
+.www-map-section .www-region-chip {
+  display: inline-block; width: 13px; height: 13px; border-radius: 50%;
+  margin-right: 10px; vertical-align: baseline;
+  border: 2px solid #ffffff; box-shadow: 0 0 0 1px rgba(20,22,28,.18);
+  background: #ff6b35;
+}
+.www-map-section .www-region-name {
+  font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; line-height: 1.05; margin: 0;
+  display: inline;
+}
+.www-map-section .www-region-full { color: #d64e12; font-weight: 700; font-size: 13.5px; letter-spacing: .04em; margin-left: 10px; }
+.www-map-section .www-region-tag { color: #4b5058; font-size: 14.5px; line-height: 1.6; margin: 8px 0 0; }
+.www-map-section .www-region-quote { margin: 12px 0 0; padding: 0; }
+.www-map-section .www-region-quote p {
+  margin: 0; font-size: 14.5px; line-height: 1.6; color: #16181d; font-style: italic;
+}
+.www-map-section .www-region-quote p::before { content: "\201C"; color: #d64e12; font-weight: 800; font-style: normal; margin-right: 1px; }
+.www-map-section .www-region-quote p::after { content: "\201D"; color: #d64e12; font-weight: 800; font-style: normal; margin-left: 1px; }
+.www-map-section .www-region-quote cite {
+  display: block; margin-top: 6px; font-style: normal;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .03em; color: #4b5058;
+}
+.www-map-section .www-region-hours {
+  display: flex; align-items: center; gap: 7px;
+  margin: 12px 0 0; font-size: 13.5px; font-weight: 700; color: #d64e12;
+}
+.www-map-section .www-region-hours svg { flex: none; }
+.www-map-section .www-start-btn {
+  display: inline-block; margin-top: 14px;
+  background: #ff6b35; color: #ffffff; text-decoration: none;
+  font-size: 14px; font-weight: 800; letter-spacing: .02em;
+  padding: 10px 20px; border-radius: 10px;
+  transition: background .2s ease;
+}
+.www-map-section .www-start-btn:hover { background: #e5551f; }
+.www-map-section .www-swap { animation: wwwSwap .45s cubic-bezier(.22,.8,.3,1) both; }
+@keyframes wwwSwap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 720px) {
+  .www-map-section .www-map-detail {
+    max-width: none;
+    margin: 14px 0 0; padding: 12px 14px 13px;
+  }
+  .www-map-section .www-region-tag { font-size: 13.5px; line-height: 1.55; }
+  .www-map-section .www-map-legend { right: 10px; bottom: 8px; gap: 10px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .www-map-section *, .www-map-section *::before, .www-map-section *::after {
+    animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important;
+  }
+}

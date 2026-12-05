@@ -37,6 +37,7 @@ const TermsPage = lazyRetry(() => import('./pages/TermsPage'));
 const IntegrationsPage = lazyRetry(() => import('./pages/IntegrationsPage'));
 const PricingPage = lazyRetry(() => import('./pages/PricingPage'));
 import { PageTransition } from './components/PageTransition';
+import WhereWeWorkMap from './components/WhereWeWorkMap';
 import { CornerTicks } from './components/CornerTicks';
 import { services as serviceData, getServiceBySlug } from './data/services';
 import { locations, getLocationBySlug } from './data/locations';
@@ -1561,17 +1562,7 @@ const Footer = () => (
           </ul>
         </div>
       </div>
-      <div id="locations" className="pt-8 border-t border-white/10 mb-8">
-        <p className="text-white/60 text-sm leading-relaxed">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mr-3">Where we work</span>
-          Serving clients worldwide,{' '}
-          {locations.map((l, i) => (
-            <span key={l.slug}>
-              {i > 0 && <span className="text-white/30"> · </span>}
-              <a href={'/locations/' + l.slug} className="text-white/60 hover:text-[#ff6b35] transition-colors">{({ usa: 'USA', uk: 'UK', uae: 'UAE', australia: 'Australia', canada: 'Canada' } as Record<string, string>)[l.slug] || l.slug}</a>
-            </span>
-          ))}
-        </p>
+      <div className="pt-8 border-t border-white/10 mb-8">
         <p className="text-white/60 text-sm leading-relaxed mt-3">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mr-3">Industries</span>
           {industries.map((t, i) => (
@@ -1612,6 +1603,7 @@ const HomePage = () => {
       <TestimonialsSection />
       <FAQSection />
       <JournalSection />
+      <WhereWeWorkMap />
       <ConnectSection />
       </main>
       <Footer />
@@ -1734,9 +1726,8 @@ function App() {
   // at the arbitrary scroll position the user happened to be at (which left
   // the section halfway up or halfway down). The browser Back and the
   // in-page "Back to ..." links both use this same centred landing, so the
-  // two ways back agree. (The footer "Where we work" block is the one
-  // exception: it is the last thing on the page, so it can only be centred
-  // as far as the page allows - it lands at the bottom, fully visible.)
+  // two ways back agree. (The "Where we work" map section carries
+  // id="locations" and is a full section, so it centres like the others.)
   //
   // This is a layout effect, not a plain effect, on purpose. The old
   // effect ran after paint and waited for layout, so a Back to the footer
