@@ -56,7 +56,7 @@ export default function PrivacyPage() {
               <p className="text-white/70 leading-relaxed">If this policy changes, the updated version will be posted here with a new date. Continued use of the site after a change means you accept the updated policy.</p>
             </div>
             <div className="pt-4">
-              <a href="/" className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/15 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all">
+              <a href="/" className="inline-flex items-center gap-2 px-6 py-4 border-2 border-white/25 rounded-lg text-white hover:border-[#ff6b35] hover:text-[#ff6b35] transition-all">
                 Back to Home
               </a>
             </div>

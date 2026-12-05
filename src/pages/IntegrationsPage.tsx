@@ -111,7 +111,7 @@ export default function IntegrationsPage() {
                 <p className="text-white/60 leading-relaxed mb-5">{group.desc}</p>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {group.tools.map((tool) => (
-                    <div key={tool.name} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                    <div key={tool.name} className="rounded-2xl border-2 border-white/25 bg-white/[0.04] p-5">
                       <div className="font-semibold text-white mb-1.5">{tool.name}</div>
                       <p className="text-sm text-white/60 leading-relaxed">{tool.what}</p>
                     </div>

@@ -304,7 +304,7 @@ select option:disabled {
     background: rgba(255, 255, 255, 0.04);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.25);
   }
 
   .cardboard-cutout {
@@ -864,7 +864,7 @@ section h3 {
   margin: 20px 0 0;
   max-width: 560px;
   background: rgba(255,255,255,.94);
-  border: 1px solid rgba(20,22,28,.09);
+  border: 2px solid rgba(20,22,28,0.25);
   border-top: 3px solid #ff6b35;
   border-radius: 12px;
   padding: 14px 18px 16px;

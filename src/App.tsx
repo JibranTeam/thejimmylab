@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu, X, Code2, Rocket, Zap, Users, ArrowRight, ArrowUpRight, Check, Star,
   Shield, ChevronDown, ChevronLeft, ChevronRight, Quote, Copy, Palette, Bot, Sparkles, ShoppingBag,
-  Mail, User, Layers, DollarSign, MessageSquare, Send, Lock, Globe, BarChart3, Building, Calendar
+  Send
 } from 'lucide-react';
 import { cn } from './utils/cn';
 import { unsplashSrcSet } from './utils/images';
@@ -263,7 +263,7 @@ const Navigation = () => {
             <div className="bg-[#0d0d12]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
               <div className="max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14 py-8 grid gap-5" style={{ gridTemplateColumns: `repeat(${activeMenu.columns.length + 1}, minmax(0, 1fr))` }}>
                 {activeMenu.columns.map((col, ci) => (
-                  <div key={ci} className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
+                  <div key={ci} className="rounded-2xl border-2 border-white/25 bg-white/[0.03] p-5">
                     {col.map((group) => (
                       <div key={group.heading} className="mb-5 last:mb-0">
                         <div className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/45 mb-2.5">{group.heading}</div>
@@ -283,7 +283,7 @@ const Navigation = () => {
                     ))}
                   </div>
                 ))}
-                <div className="rounded-2xl border border-[#ff6b35]/30 bg-[#ff6b35]/[0.08] p-6 flex flex-col">
+                <div className="rounded-2xl border-2 border-[#ff6b35]/30 bg-[#ff6b35]/[0.08] p-6 flex flex-col">
                   <div className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#ff6b35] mb-3">{activeMenu.featured.eyebrow}</div>
                   <div className="font-['Syne'] text-[20px] leading-snug font-bold text-white mb-2">{activeMenu.featured.title}</div>
                   <p className="text-[13px] leading-relaxed text-white/60 mb-5">{activeMenu.featured.text}</p>
@@ -662,7 +662,7 @@ const ModesSection = () => {
         />
       </div>
       <div className="modes-layout-container">
-        <div className="modes-col-left gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><h2 className="modes-vertical-heading">MODES</h2></div>
+        <div className="modes-col-left gap-3"><h2 className="modes-vertical-heading">MODES</h2></div>
         <div className="modes-col-right">
           <div tabIndex={0} role="group" aria-label="Modes carousel" onMouseDown={(e) => onDown(e.clientX)} onMouseUp={(e) => onUp(e.clientX)} onTouchStart={(e) => onDown(e.touches[0].clientX)} onTouchEnd={(e) => onUp(e.changedTouches[0].clientX)} onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }} className="w-full h-[680px] flex items-center justify-center relative z-10 cursor-grab active:cursor-grabbing select-none outline-none" style={{ perspective: '1250px', transformStyle: 'preserve-3d', touchAction: 'pan-y' }}>
             {modes.map((m, i) => {
@@ -671,7 +671,7 @@ const ModesSection = () => {
                 <article key={m.n} onClick={() => !isActive && setActive(i)} onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)} className="modes-card group absolute flex flex-col overflow-hidden rounded-3xl p-8" style={{
                   width: 340, maxWidth: '90vw', height: 520,
                   background: isHovered ? 'linear-gradient(180deg, rgba(' + m.rgb + ',0.12) 0%, rgba(7,11,14,0.95) 55%, #070f1a 100%)' : 'linear-gradient(180deg, rgba(7,11,14,0.95) 0%, #070f1a 100%)',
-                  border: '1.5px solid ' + (isHovered ? m.color + 'a8' : 'rgba(255,255,255,0.35)'),
+                  border: '2px solid ' + (isHovered ? m.color + 'a8' : 'rgba(255,255,255,0.25)'),
                   boxShadow: isHovered ? '0 18px 40px -20px rgba(' + m.rgb + ',0.55), 0 28px 56px -16px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.14)' : '0 16px 32px -12px rgba(0,0,0,0.7)',
                   cursor: isActive ? 'default' : 'pointer', opacity: abs > 1 ? 0 : isActive ? 1 : 0.85,
                   filter: isActive ? 'blur(0px)' : 'blur(0.8px) brightness(0.9)',
@@ -795,7 +795,7 @@ const AboutSection = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             {values.map((value, i) => (
-              <div key={i} className="about-card bg-gradient-to-br from-[#d4a574] to-[#b88a5e] cardboard-cutout shadow-layer-2 rounded-2xl p-6 hover-lift cursor-pointer">
+              <div key={i} className="about-card bg-gradient-to-br from-[#d4a574] to-[#b88a5e] cardboard-cutout border-2 border-white/25 shadow-layer-2 rounded-2xl p-6 hover-lift cursor-pointer">
                 <div className="w-12 h-12 bg-[#3A373E]/10 rounded-xl flex items-center justify-center mb-4"><value.icon className="w-6 h-6 text-[#3A373E]" /></div>
                 <h3 className="font-['Syne'] text-xl font-bold text-[#3A373E] mb-2">{value.title}</h3>
                 <p className="text-[#3A373E]/70 text-sm">{value.desc}</p>
@@ -923,8 +923,8 @@ const ServicesSection = () => {
               <button key={d} type="button" onClick={() => goToGroupPage(d)} aria-label={'Go to group cards page ' + (d + 1)} className="flex h-6 items-center justify-center cursor-pointer" style={{ width: d === groupPage ? 30 : 18 }}><span className="block h-[3px] w-full transition-all duration-300" style={{ background: d === groupPage ? '#ff6b35' : 'rgba(255,255,255,0.25)' }} /></button>
             ))}
           </div>
-          <button type="button" onClick={() => goToGroupPage(groupPage - 1)} disabled={groupPage === 0} aria-label="Previous group cards page" className="grid h-11 w-11 place-items-center rounded-[6px] border border-white/20 text-white transition-all hover:border-white hover:bg-white hover:text-[#05070a] disabled:opacity-40 disabled:hover:border-white/20 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed"><ChevronLeft className="h-5 w-5" /></button>
-          <button type="button" onClick={() => goToGroupPage(groupPage + 1)} disabled={groupPage === totalGroupPages - 1} aria-label="Next group cards page" className="grid h-11 w-11 place-items-center rounded-[6px] border border-white/20 text-white transition-all hover:border-white hover:bg-white hover:text-[#05070a] disabled:opacity-40 disabled:hover:border-white/20 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed"><ChevronRight className="h-5 w-5" /></button>
+          <button type="button" onClick={() => goToGroupPage(groupPage - 1)} disabled={groupPage === 0} aria-label="Previous group cards page" className="grid h-11 w-11 place-items-center rounded-[6px] border-2 border-white/25 text-white transition-all hover:border-white hover:bg-white hover:text-[#05070a] disabled:opacity-40 disabled:hover:border-white/25 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed"><ChevronLeft className="h-5 w-5" /></button>
+          <button type="button" onClick={() => goToGroupPage(groupPage + 1)} disabled={groupPage === totalGroupPages - 1} aria-label="Next group cards page" className="grid h-11 w-11 place-items-center rounded-[6px] border-2 border-white/25 text-white transition-all hover:border-white hover:bg-white hover:text-[#05070a] disabled:opacity-40 disabled:hover:border-white/25 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed"><ChevronRight className="h-5 w-5" /></button>
         </div>
         <div className="overflow-hidden">
         <div className="flex will-change-transform" style={{ transform: 'translateX(-' + groupPage * 100 + '%)', transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)' }}>
@@ -946,7 +946,7 @@ const ServicesSection = () => {
                 )}
                 style={{
                   background: hot ? group.color + '0d' : 'rgba(7, 11, 14, 0.72)',
-                  border: '1px solid ' + (hot ? group.color + '66' : 'rgba(255,255,255,0.09)'),
+                  border: '2px solid ' + (hot ? group.color + '66' : 'rgba(255,255,255,0.25)'),
                   boxShadow: hot ? '0 18px 40px -20px ' + group.color + '55' : 'none',
                 }}
               >
@@ -1047,7 +1047,7 @@ const PortfolioSection = () => {
             { title: 'Mobile Banking App', cat: 'Mobile Development', color: '#3b82f6', img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&h=500&fit=crop&q=80' },
             { title: 'Restaurant Website', cat: 'Web Design', color: '#ffd700', img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=500&fit=crop&q=80' },
           ].map((p) => (
-            <div key={p.title} onClick={() => navigateTo('/coming-soon', 'portfolio')} className="portfolio-card group relative bg-[#0f1c2e] rounded-2xl overflow-hidden cursor-pointer shadow-[0_12px_40px_rgba(0,0,0,0.45)] border border-white/5 flex flex-col">
+            <div key={p.title} onClick={() => navigateTo('/coming-soon', 'portfolio')} className="portfolio-card group relative bg-[#0f1c2e] rounded-2xl overflow-hidden cursor-pointer shadow-[0_12px_40px_rgba(0,0,0,0.45)] border-2 border-white/25 flex flex-col">
               <div className="relative h-[260px] overflow-hidden shrink-0">
                 <img alt={p.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src={p.img} srcSet={unsplashSrcSet(p.img)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f1c2e] via-[#0f1c2e]/10 to-transparent"></div>
@@ -1095,8 +1095,8 @@ const OurProcessSection = () => {
             {phases.map((phase, idx) => {
               const isActive = active === idx;
               return (
-                <motion.button key={phase.num} type="button" role="tab" layout id={'approach-tab-' + phase.num} aria-selected={isActive} aria-controls={'approach-panel-' + phase.num} tabIndex={isActive ? 0 : -1} onClick={() => setActive(idx)} whileHover={{ scale: isActive ? 1 : 1.015 }} whileTap={{ scale: 0.98 }} transition={{ layout: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }} className={cn('flex w-full cursor-pointer items-center gap-4 rounded-2xl border px-5 py-5 text-left sm:px-6 sm:py-6 will-change-transform', isActive ? 'bg-white/[0.06] border-[#ff6b35]/30 shadow-[0_8px_32px_rgba(0,0,0,0.3)]' : 'glass hover:bg-white/[0.05] hover:border-white/10')}>
-                  <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold transition-colors', 'bg-white/10 text-white border border-white/10')} aria-hidden="true">{phase.num}</span>
+                <motion.button key={phase.num} type="button" role="tab" layout id={'approach-tab-' + phase.num} aria-selected={isActive} aria-controls={'approach-panel-' + phase.num} tabIndex={isActive ? 0 : -1} onClick={() => setActive(idx)} whileHover={{ scale: isActive ? 1 : 1.015 }} whileTap={{ scale: 0.98 }} transition={{ layout: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }} className={cn('flex w-full cursor-pointer items-center gap-4 rounded-2xl border-2 px-5 py-5 text-left sm:px-6 sm:py-6 will-change-transform', isActive ? 'bg-white/[0.06] border-[#ff6b35]/30 shadow-[0_8px_32px_rgba(0,0,0,0.3)]' : 'glass hover:bg-white/[0.05] hover:border-white/40')}>
+                  <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold transition-colors', 'bg-white/10 text-white border-2 border-white/25')} aria-hidden="true">{phase.num}</span>
                   <span className="min-w-0">
                     <span className={cn('block text-[10px] font-bold uppercase tracking-[0.16em]', isActive ? 'text-white/60' : 'text-white/60')}>{phase.label}</span>
                     <span className={cn('mt-0.5 block text-xl font-extrabold tracking-[-0.02em] sm:text-[1.35rem]', 'text-white')}>{phase.name}</span>
@@ -1166,15 +1166,15 @@ const TestimonialsSection = () => {
               </motion.div>
             </AnimatePresence>
             <div className="flex items-center justify-center gap-3 mt-8">
-              <button onClick={prev} className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Previous testimonial"><ChevronLeft className="w-5 h-5" /></button>
+              <button onClick={prev} className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 border-2 border-white/25 text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Previous testimonial"><ChevronLeft className="w-5 h-5" /></button>
               <div className="flex gap-2 items-center">{testimonials.map((_, i) => (<button key={i} onClick={() => setActive(i)} className="flex h-6 w-6 items-center justify-center cursor-pointer" aria-label={'Go to testimonial ' + (i + 1)}><span className={cn('block h-1.5 rounded-full transition-all duration-300', i === active ? 'w-8 bg-[#ff6b35]' : 'w-1.5 bg-white/20')} /></button>))}</div>
-              <button onClick={next} className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Next testimonial"><ChevronRight className="w-5 h-5" /></button>
+              <button onClick={next} className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 border-2 border-white/25 text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Next testimonial"><ChevronRight className="w-5 h-5" /></button>
             </div>
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {testimonials.slice(0, 3).map((t, idx) => (
-            <button key={t.name} onClick={() => setActive(idx)} className={cn('testimonial-card text-left p-6 rounded-2xl border transition-all duration-300 cursor-pointer group', active === idx ? 'bg-white/[0.06] border-[#ff6b35]/30 shadow-[0_8px_32px_rgba(0,0,0,0.3)]' : 'glass hover:bg-white/[0.05] hover:border-white/10')}>
+            <button key={t.name} onClick={() => setActive(idx)} className={cn('testimonial-card text-left p-6 rounded-2xl border-2 transition-all duration-300 cursor-pointer group', active === idx ? 'bg-white/[0.06] border-[#ff6b35]/30 shadow-[0_8px_32px_rgba(0,0,0,0.3)]' : 'glass hover:bg-white/[0.05] hover:border-white/40')}>
               <div className="flex items-center gap-3 mb-4"><div className={cn('w-10 h-10 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-bold text-xs shrink-0', t.gradient)}>{t.initials}</div><div className="min-w-0"><div className="text-sm font-semibold text-white truncate">{t.name}</div><div className="text-xs text-white/50 truncate">{t.role}</div></div></div>
               <p className="text-sm text-white/60 leading-relaxed line-clamp-4 group-hover:text-white/80 transition-colors">"{t.quote}"</p>
               <div className="flex gap-0.5 mt-3">{[...Array(5)].map((_, i) => (<Star key={i} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />))}</div>
@@ -1207,7 +1207,7 @@ const FAQSection = () => {
         </div>
         <div className="space-y-4">
           {faqs.map((faq, i) => (
-            <div key={i} className="rounded-xl border border-white/10 bg-[#3A373E]/40 backdrop-blur-xl shadow-[8px_8px_0_rgba(0,0,0,0.25)] overflow-hidden">
+            <div key={i} className="rounded-xl border-2 border-white/25 bg-[#3A373E]/40 backdrop-blur-xl shadow-[8px_8px_0_rgba(0,0,0,0.25)] overflow-hidden">
               <button type="button" onClick={() => setOpenIndex(openIndex === i ? null : i)} className="w-full flex items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-white/[0.02]">
                 <span className="font-['Syne'] text-lg font-semibold text-white pr-4">{faq.question}</span>
                 <ChevronDown className={cn('w-6 h-6 text-[#ff6b35] transition-transform duration-300 shrink-0', openIndex === i && 'rotate-180')} />
@@ -1254,8 +1254,8 @@ const JournalSection = () => {
               <button key={d} type="button" onClick={() => goToJournalPage(d)} aria-label={'Go to journal page ' + (d + 1)} className="flex h-6 items-center justify-center cursor-pointer" style={{ width: d === journalPage ? 30 : 18 }}><span className="block h-[3px] w-full transition-all duration-300" style={{ background: d === journalPage ? '#ff6b35' : 'rgba(255,255,255,0.25)' }} /></button>
             ))}
           </div>
-          <button type="button" onClick={() => goToJournalPage(journalPage - 1)} disabled={journalPage === 0} aria-label="Previous journal page" className="grid h-11 w-11 place-items-center rounded-[6px] border border-white/20 text-white transition-all hover:border-white hover:bg-white hover:text-[#05070a] disabled:opacity-40 disabled:hover:border-white/20 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed"><ChevronLeft className="h-5 w-5" /></button>
-          <button type="button" onClick={() => goToJournalPage(journalPage + 1)} disabled={journalPage === totalJournalPages - 1} aria-label="Next journal page" className="grid h-11 w-11 place-items-center rounded-[6px] border border-white/20 text-white transition-all hover:border-white hover:bg-white hover:text-[#05070a] disabled:opacity-40 disabled:hover:border-white/20 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed"><ChevronRight className="h-5 w-5" /></button>
+          <button type="button" onClick={() => goToJournalPage(journalPage - 1)} disabled={journalPage === 0} aria-label="Previous journal page" className="grid h-11 w-11 place-items-center rounded-[6px] border-2 border-white/25 text-white transition-all hover:border-white hover:bg-white hover:text-[#05070a] disabled:opacity-40 disabled:hover:border-white/25 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed"><ChevronLeft className="h-5 w-5" /></button>
+          <button type="button" onClick={() => goToJournalPage(journalPage + 1)} disabled={journalPage === totalJournalPages - 1} aria-label="Next journal page" className="grid h-11 w-11 place-items-center rounded-[6px] border-2 border-white/25 text-white transition-all hover:border-white hover:bg-white hover:text-[#05070a] disabled:opacity-40 disabled:hover:border-white/25 disabled:hover:bg-transparent disabled:hover:text-white disabled:cursor-not-allowed"><ChevronRight className="h-5 w-5" /></button>
         </div>
         <div className="overflow-hidden">
           <div className="flex will-change-transform" style={{ transform: 'translateX(-' + journalPage * 100 + '%)', transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)' }}>
@@ -1263,7 +1263,7 @@ const JournalSection = () => {
               <div key={pg} className="w-full shrink-0">
                 <div className="md:hidden flex flex-col gap-4">
                   {pagePosts.map((post) => (
-              <article key={'m-' + post.id} className="group flex flex-col justify-between bg-[#070f1a] cardboard-cutout shadow-layer-2 rounded-2xl p-5 border border-white/10">
+              <article key={'m-' + post.id} className="group flex flex-col justify-between bg-[#070f1a] cardboard-cutout shadow-layer-2 rounded-2xl p-5 border-2 border-white/25">
                 <div>
                   <div className="relative overflow-hidden rounded-xl aspect-[16/10] mb-5 bg-[#3A373E] border border-white/[0.06]">{post.featured && (<span className="absolute top-3 left-3 z-10 text-[9px] font-bold tracking-[0.18em] uppercase bg-[#ff6b35] text-white px-2.5 py-1 rounded-full shadow-md border border-white/10">Featured</span>)}<img src={post.image} srcSet={unsplashSrcSet(post.image)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={post.title} className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" /></div>
                   <div className="flex items-center gap-2 mb-4 text-[11px] font-mono"><span className="text-[9px] uppercase tracking-wider text-[#ff6b35] border border-[#ff6b35]/30 bg-[#ff6b35]/10 px-2 py-0.5 rounded-md">{post.category}</span><span className="text-white/20">•</span><span className="text-white/60">{post.date}</span><span className="text-white/20">•</span><span className="text-white/60">{post.read}</span></div>
@@ -1276,7 +1276,7 @@ const JournalSection = () => {
                 </div>
                 <div className="hidden md:grid grid-cols-3 gap-6 lg:gap-8">
                   {pagePosts.map((post) => (
-            <article key={post.id} className="group flex flex-col justify-between bg-[#070f1a] cardboard-cutout shadow-layer-2 hover:shadow-[12px_12px_0_rgba(0,0,0,0.35),24px_24px_0_rgba(0,0,0,0.22),30px_30px_35px_rgba(0,0,0,0.4)] hover:-translate-y-1.5 rounded-2xl p-5 border border-white/10 hover:border-[#ff6b35]/30 transition-all duration-500">
+            <article key={post.id} className="group flex flex-col justify-between bg-[#070f1a] cardboard-cutout shadow-layer-2 hover:shadow-[12px_12px_0_rgba(0,0,0,0.35),24px_24px_0_rgba(0,0,0,0.22),30px_30px_35px_rgba(0,0,0,0.4)] hover:-translate-y-1.5 rounded-2xl p-5 border-2 border-white/25 hover:border-[#ff6b35]/30 transition-all duration-500">
               <div>
                 <div className="relative overflow-hidden rounded-xl aspect-[16/10] mb-5 bg-[#3A373E] border border-white/[0.06]"><div className="absolute inset-0 bg-gradient-to-tr from-[#ff6b35]/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10 pointer-events-none" />{post.featured && (<span className="absolute top-3 left-3 z-20 text-[9px] font-bold tracking-[0.18em] uppercase bg-[#ff6b35] text-white px-2.5 py-1 rounded-full shadow-lg border border-white/10">Featured</span>)}<img src={post.image} srcSet={unsplashSrcSet(post.image)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={post.title} className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" /></div>
                 <div className="flex items-center gap-2.5 mb-4 text-[11px] font-mono"><span className="text-[9px] uppercase tracking-wider text-[#ff6b35] border border-[#ff6b35]/25 bg-[#ff6b35]/10 px-2 py-0.5 rounded-md group-hover:bg-[#ff6b35] group-hover:text-white transition-colors duration-300">{post.category}</span><span className="text-white/20">•</span><span className="text-white/60">{post.date}</span><span className="text-white/20">•</span><span className="text-white/60">{post.read}</span></div>
@@ -1297,16 +1297,6 @@ const JournalSection = () => {
 };
 
 /* ================= Connect ================= */
-const AvailabilityClock = () => {
-  const formatPkt = () => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date()) + ' PKT';
-  const [time, setTime] = useState(formatPkt);
-  useEffect(() => {
-    const id = window.setInterval(() => setTime(formatPkt()), 30000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <span>{time}</span>;
-};
-
 const ConnectSection = () => {
   const [copied, setCopied] = useState(false);
   const [brief, setBrief] = useState('');
@@ -1315,7 +1305,6 @@ const ConnectSection = () => {
   const [company, setCompany] = useState('');
   const [projectType, setProjectType] = useState('');
   const [budget, setBudget] = useState('');
-  const [timeline, setTimeline] = useState('');
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState('');
@@ -1329,41 +1318,6 @@ const ConnectSection = () => {
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeekyqk';
   const copyEmail = () => { navigator.clipboard?.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 2000); };
 
-
-  // Emoji picker + attachments, both inside the brief box. Emoji inserts at
-  // the cursor; attachments are sent with the form (FormData) when present.
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [attachments, setAttachments] = useState<File[]>([]);
-  const [attachError, setAttachError] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const emojiList = ['😊', '👍', '👋', '🙏', '🚀', '💡', '🎉', '✅', '🔥', '💼', '📈', '🎨', '💻', '📱', '🌟', '❤️', '👏', '🤝', '💬', '📅', '⏱', '💰', '✨', '👀'];
-  const insertEmoji = (emoji: string) => {
-    const el = briefRef.current;
-    const start = el?.selectionStart ?? brief.length;
-    const end = el?.selectionEnd ?? brief.length;
-    const next = (brief.slice(0, start) + emoji + brief.slice(end)).slice(0, 2500);
-    setBrief(next);
-    setShowEmojiPicker(false);
-    window.setTimeout(() => {
-      el?.focus();
-      const pos = Math.min(start + emoji.length, 2500);
-      el?.setSelectionRange(pos, pos);
-    }, 0);
-  };
-  const handleFiles = (files: FileList | null) => {
-    if (!files) return;
-    const next = [...attachments];
-    let error = '';
-    for (const file of Array.from(files)) {
-      if (next.length >= 5) { error = 'Maximum 5 files.'; break; }
-      if (file.size > 10 * 1024 * 1024) { error = file.name + ' is over 10 MB and was skipped.'; continue; }
-      next.push(file);
-    }
-    setAttachments(next);
-    setAttachError(error);
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
-
   // Build the inquiry text once, so submit + copy-to-clipboard stay identical.
   const inquiryText = [
     'Name: ' + name.trim(),
@@ -1371,7 +1325,6 @@ const ConnectSection = () => {
     'Company / Brand: ' + (company.trim() || 'Not specified'),
     'Project type: ' + (projectType || 'Not specified'),
     'Estimated budget: ' + (budget || 'Not specified'),
-    'Timeline: ' + (timeline || 'Not specified'),
     '',
     brief.trim(),
   ].join('\n');
@@ -1389,12 +1342,7 @@ const ConnectSection = () => {
       formData.append('_subject', 'Project inquiry' + (projectType ? ': ' + projectType : '') + ' - ' + name.trim());
       formData.append('projectType', projectType || 'Not specified');
       formData.append('budget', budget || 'Not specified');
-      formData.append('timeline', timeline || 'Not specified');
-      const messageText = attachments.length
-        ? inquiryText + '\n\nAttached files: ' + attachments.map((file) => file.name).join(', ')
-        : inquiryText;
-      formData.append('message', messageText);
-      attachments.forEach((file) => formData.append('attachment', file));
+      formData.append('message', inquiryText);
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         body: formData,
@@ -1435,76 +1383,50 @@ const ConnectSection = () => {
   }, []);
   return (
     <section id="connect" className="cv-auto relative bg-[#0a0a0a] pt-20 pb-32 lg:pt-24 lg:pb-40 overflow-hidden min-h-screen flex flex-col justify-center">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="inline-flex max-w-full flex-wrap items-center gap-x-7 gap-y-2 rounded-2xl border border-white/20 bg-[#3A373E]/40 backdrop-blur-xl px-5 py-3 mb-10">
-            <p className="font-['Syne'] font-bold text-white text-[20px] leading-tight">THE JIMMY LAB</p>
-            <p className="font-mono text-[12px] text-white/60 whitespace-nowrap"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.7)]" /><span className="text-[#22c55e] font-semibold">Online</span></span><span className="text-white/30 mx-2">|</span><AvailabilityClock /></p>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#3A373E] px-4 py-2 font-mono text-[12px] text-white whitespace-nowrap"><BarChart3 className="w-3.5 h-3.5 text-white/70" /> Average response time: 1 hour</span>
+      <div className="max-w-[720px] mx-auto px-6 sm:px-10 w-full">
+        <div className="text-center">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5 flex items-center justify-center gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />Contact</p>
+          <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)]">Send a Project Inquiry</h2>
+          <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[520px] mx-auto">Tell us about your project and we'll reach out directly.</p>
         </div>
-        <div className="grid lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-16 lg:gap-20 items-start">
-          <div className="flex flex-col">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-white mb-5 flex items-center gap-3"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" />Contact</p>
-            <h2 className="font-['Syne'] font-bold text-white leading-[0.98] tracking-tight text-[clamp(3rem,5.5vw,4.75rem)] uppercase">Let's start<br />something<br /><span className="block whitespace-nowrap" style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.85)', color: 'transparent' }}>remarkable.</span></h2>
-            <p className="text-white/60 text-[15px] leading-[1.7] mt-7 max-w-[400px]">One team, end to end. From first sketch to shipped product, the same people carry your project all the way.</p>
-            <div className="mt-7 self-start inline-flex items-center gap-2.5 rounded-full border border-[#ff6b35]/30 bg-[#ff6b35]/[0.07] px-4 py-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b35] animate-pulse shrink-0" />
-              <span className="font-mono text-[12px] text-[#ff6b35] tracking-tight whitespace-nowrap">Accepting projects</span>
+        <div className="mt-14 text-left">
+          <form className="space-y-6" onSubmit={submitInquiry}>
+            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Name <span className="text-[#ff5a4e]">*</span></label><input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border-2 border-white/25 px-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div>
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Email <span className="text-[#ff5a4e]">*</span></label><input type="email" required value={senderEmail} onChange={(e) => setSenderEmail(e.target.value)} placeholder="john@example.com" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border-2 border-white/25 px-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div>
             </div>
-            <div className="mt-10">
-              <div className="flex items-center gap-2.5">
-                <a href={'mailto:' + email} className="inline-flex items-center gap-2 text-[15px] text-white hover:text-[#ff6b35] transition-colors"><Mail className="w-4 h-4 shrink-0 text-white/50" /><span>{displayEmail}</span></a>
-                <button onClick={copyEmail} aria-label="Copy email address" className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-white/[0.12] bg-white/[0.06] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all shrink-0">{copied ? <Check className="w-3.5 h-3.5 text-[#ff6b35]" /> : <Copy className="w-3.5 h-3.5" />}</button>
-              </div>
-              <div className="mt-3"><a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="btn-fiverr"><span>Hire on Fiverr</span><ArrowUpRight className="w-4 h-4" /></a></div>
+            <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Company / Brand</label><input type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Your company or brand name" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border-2 border-white/25 px-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div>
+            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Project Type</label><select value={projectType} onChange={(e) => setProjectType(e.target.value)} aria-label="Project Type" style={{ colorScheme: 'dark' }} className={`w-full h-[48px] rounded-md bg-[#1a1a1a] border-2 border-white/25 px-4 text-[14px] ${projectType === '' ? 'text-white/25' : 'text-white'} focus:border-[#ff6b35]/60 focus:outline-none transition-colors cursor-pointer`}><option value="" disabled>Select a project type</option><option>Animation & Creative Development</option><option>Web Design & UI/UX</option><option>Website Redesign</option><option>Graphic Design</option><option>Logo Design</option><option>Branding & Visual Identity</option><option>Frontend Development</option><option>Backend Development</option><option>Full-Stack Development</option><option>Web Application / SaaS Development</option><option>E-Commerce Development</option><option>3D & Interactive Experiences</option><option>Product Configurators</option><option>Mobile App Development</option><option>Integration & Automation</option><option>SEO & Website Optimization</option><option>Website / Application Upgrade</option><option>Legacy Technology / Stack Migration</option><option>Maintenance & Technical Support</option><option>Code Review & Technical Audit</option><option>1:1 Consultation / Strategy</option><option>1:1 Learning / Training</option><option>Not Sure - Help Me Choose</option><option>Other</option></select></div>
+              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Estimated Budget</label><select value={budget} onChange={(e) => setBudget(e.target.value)} aria-label="Estimated Budget" style={{ colorScheme: 'dark' }} className={`w-full h-[48px] rounded-md bg-[#1a1a1a] border-2 border-white/25 px-4 text-[14px] ${budget === '' ? 'text-white/25' : 'text-white'} focus:border-[#ff6b35]/60 focus:outline-none transition-colors cursor-pointer`}><option value="" disabled>Select a budget range</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$5,000</option><option>$5,000–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option></select></div>
             </div>
-            <div className="w-full mt-12 p-6 rounded-2xl bg-white/5 border border-white/15 relative overflow-hidden group select-none">
-              <div className="absolute inset-0 opacity-[0.07] pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)', backgroundSize: '14px 14px' }} />
-              <div className="absolute right-6 top-6 flex items-center justify-center"><span className="absolute w-6 h-6 rounded-full bg-[#ff6b35]/20 animate-ping"></span><span className="relative w-2.5 h-2.5 rounded-full bg-[#ff6b35] shadow-[0_0_10px_rgba(255,107,53,0.6)]"></span></div>
-              <h3 className="relative text-lg font-['Syne'] font-bold text-white mb-2 flex items-center gap-2.5"><Globe className="w-5 h-5 text-[#ff6b35]" /> Working Globally</h3>
-              <p className="relative text-xs text-white/70 leading-relaxed font-light">Includes USA, UK, Europe, the Gulf, Australia, Canada and more.</p>
-            </div>
-          </div>
-          <div className="connect-card rounded-2xl bg-[#3A373E]/40 backdrop-blur-xl border border-white/[0.08] p-8 sm:p-10">
-            <div className="flex items-stretch gap-3 mb-8">
-              <span className="w-1 rounded-full shrink-0" style={{ backgroundColor: '#ffffff' }} />
-              <div>
-                <h3 className="font-['Syne'] text-[26px] font-bold text-white leading-tight">Send a Project Inquiry</h3>
-                <p className="text-white/60 text-[14px] leading-relaxed mt-1.5">Tell us about your project and we'll get back to you shortly.</p>
+            <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Tell us about the project <span className="text-[#ff5a4e]">*</span></label><textarea ref={briefRef} value={brief} onChange={(e) => setBrief(e.target.value)} rows={5} required maxLength={2500} placeholder="Project overview, goals, timelines, etc..." className="w-full rounded-md bg-[#1a1a1a] border-2 border-white/25 px-4 py-3.5 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors resize-y min-h-[140px] leading-relaxed" /></div>
+            <button type="submit" disabled={sending} className="w-full h-[52px] mt-2 rounded-md bg-white text-[15px] font-semibold text-[#0a0a0a] hover:bg-white/90 transition-all shadow-[0_0_28px_rgba(255,255,255,0.12)] disabled:opacity-60 inline-flex items-center justify-center gap-2"><Send className="w-4 h-4" />{sending ? 'Sending…' : 'Send an Inquiry →'}</button>
+            {sent && (
+              <div className="rounded-md border-2 border-white/25 bg-white/5 p-4">
+                <p className="text-white text-[14px] font-semibold">Inquiry sent successfully.</p>
+                <p className="text-white/60 text-[13px] leading-relaxed mt-1">Thank you. We will get back within one business day.</p>
               </div>
-            </div>
-            <form className="space-y-6" onSubmit={submitInquiry}>
-              <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
-                <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Name <span className="text-[#ff5a4e]">*</span></label><div className="relative"><User className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
-                <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Your Email <span className="text-[#ff5a4e]">*</span></label><div className="relative"><Mail className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="email" required value={senderEmail} onChange={(e) => setSenderEmail(e.target.value)} placeholder="john@example.com" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
+            )}
+            {sendError && (
+              <div className="rounded-md border-2 border-white/25 bg-white/5 p-4">
+                <p className="text-white text-[14px] font-semibold">{sendError}</p>
+                <button type="button" onClick={copyInquiry} className="mt-3 inline-flex items-center gap-2 rounded-md border-2 border-white/25 bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all"><Copy className="w-3.5 h-3.5" />{inquiryCopied ? 'Copied!' : 'Copy Inquiry'}</button>
               </div>
-              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Company / Brand</label><div className="relative"><Building className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><input type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Your company or brand name" className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/[0.08] pl-11 pr-4 text-[14px] text-white placeholder-white/25 focus:border-[#ff6b35]/60 focus:outline-none transition-colors" /></div></div>
-              <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
-                <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">Project Type</label><div className="relative"><Layers className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={projectType} onChange={(e) => setProjectType(e.target.value)} aria-label="Project Type" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a project type</option><option>Animation & Creative Development</option><option>Web Design & UI/UX</option><option>Website Redesign</option><option>Graphic Design</option><option>Logo Design</option><option>Branding & Visual Identity</option><option>Frontend Development</option><option>Backend Development</option><option>Full-Stack Development</option><option>Web Application / SaaS Development</option><option>E-Commerce Development</option><option>3D & Interactive Experiences</option><option>Product Configurators</option><option>Mobile App Development</option><option>Integration & Automation</option><option>SEO & Website Optimization</option><option>Website / Application Upgrade</option><option>Legacy Technology / Stack Migration</option><option>Maintenance & Technical Support</option><option>Code Review & Technical Audit</option><option>1:1 Consultation / Strategy</option><option>1:1 Learning / Training</option><option>Not Sure - Help Me Choose</option><option>Other</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
-                <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">Estimated Budget</label><div className="relative"><DollarSign className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={budget} onChange={(e) => setBudget(e.target.value)} aria-label="Estimated Budget" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a budget range</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$5,000</option><option>$5,000–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
-              </div>
-              <div className="flex flex-col"><label className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/70 mb-2.5">When do you want to start?</label><div className="relative"><Calendar className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-white/40" /><select value={timeline} onChange={(e) => setTimeline(e.target.value)} aria-label="When do you want to start?" style={{ colorScheme: 'dark' }} className="w-full h-[48px] rounded-md bg-[#1a1a1a] border border-white/25 pl-11 pr-10 text-[14px] text-white focus:border-[#ff6b35] focus:outline-none transition-colors appearance-none cursor-pointer"><option value="" disabled>Select a timeline</option><option>As soon as possible</option><option>Within 1 month</option><option>1–3 months</option><option>3+ months</option><option>Just exploring</option></select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-white" /></div></div>
-              <div className="flex flex-col"><label className="text-[13.5px] font-semibold text-white mb-2.5">Tell us about the project <span className="text-[#ff5a4e]">*</span></label><div className="relative rounded-md border border-white/[0.08] bg-[#1a1a1a] px-4 py-3.5 focus-within:border-[#ff6b35]/60 transition-colors"><MessageSquare className="pointer-events-none absolute left-4 top-4 w-[18px] h-[18px] text-white/40" /><textarea ref={briefRef} value={brief} onChange={(e) => setBrief(e.target.value)} rows={5} required maxLength={2500} placeholder="Project overview, goals, timelines, etc..." className="w-full bg-transparent border-0 pl-8 pr-0 py-0 text-[14px] text-white placeholder-white/25 focus:outline-none resize-y min-h-[140px] leading-relaxed" /><div className="mt-1.5 text-right font-mono text-[11px] text-white/60">{brief.length} / 2500</div><div className="relative mt-2 pt-2.5 border-t border-white/[0.06] flex items-center gap-2"><button type="button" onClick={() => setShowEmojiPicker((v) => !v)} aria-label="Add emoji" className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[16px] text-white/60 hover:text-white hover:bg-white/10 transition-all">😊</button><button type="button" onClick={() => fileInputRef.current?.click()} aria-label="Attach a file" className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[16px] text-white/60 hover:text-white hover:bg-white/10 transition-all">📎</button><input ref={fileInputRef} type="file" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />{showEmojiPicker && (<div className="absolute bottom-full left-0 mb-2 z-20 grid grid-cols-8 gap-1 rounded-lg border border-white/15 bg-[#3A373E] p-2 shadow-xl">{emojiList.map((emoji) => (<button key={emoji} type="button" onClick={() => insertEmoji(emoji)} className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[18px] hover:bg-white/10 transition-all">{emoji}</button>))}</div>)}</div>{attachments.length > 0 && (<div className="mt-2.5 flex flex-wrap gap-2">{attachments.map((file, i) => (<span key={file.name + i} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] text-white/70">{file.name} ({(file.size / 1024).toFixed(0)} KB)<button type="button" onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))} aria-label={'Remove ' + file.name} className="text-white/50 hover:text-white">×</button></span>))}</div>)}{attachError && (<p className="mt-2 text-[12px] text-[#ff5a4e]">{attachError}</p>)}</div></div>
-              <button type="submit" disabled={sending} className="w-full h-[52px] mt-2 rounded-md bg-white text-[15px] font-semibold text-[#0a0a0a] hover:bg-white/90 transition-all shadow-[0_0_28px_rgba(255,255,255,0.12)] disabled:opacity-60 inline-flex items-center justify-center gap-2"><Send className="w-4 h-4" />{sending ? 'Sending…' : 'Send an Inquiry →'}</button>
-              <p className="text-white/60 text-[13px] leading-relaxed flex items-center justify-center gap-2"><Lock className="w-3.5 h-3.5 text-white/50" /> Your information is secure and will never be shared.</p>
-              {sent && (
-                <div className="rounded-md border border-white/10 bg-white/5 p-4">
-                  <p className="text-white text-[14px] font-semibold">Inquiry sent successfully.</p>
-                  <p className="text-white/60 text-[13px] leading-relaxed mt-1">Thank you. We will get back within one business day.</p>
-                </div>
-              )}
-              {sendError && (
-                <div className="rounded-md border border-white/10 bg-white/5 p-4">
-                  <p className="text-white text-[14px] font-semibold">{sendError}</p>
-                  <button type="button" onClick={copyInquiry} className="mt-3 inline-flex items-center gap-2 rounded-md border border-white/[0.12] bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all"><Copy className="w-3.5 h-3.5" />{inquiryCopied ? 'Copied!' : 'Copy Inquiry'}</button>
-                </div>
-              )}
-            </form>
-          </div>
+            )}
+          </form>
+        </div>
+        <div className="mt-10 flex items-center justify-center gap-3 text-[13px] text-white/60 flex-wrap">
+          <a href={'mailto:' + email} className="hover:text-white transition-colors">{displayEmail}</a>
+          <button onClick={copyEmail} aria-label="Copy email address" className="inline-flex items-center justify-center w-7 h-7 rounded-md border-2 border-white/25 bg-white/[0.06] text-white/70 hover:text-white hover:border-white/25 hover:bg-white/[0.1] transition-all shrink-0">{copied ? <Check className="w-3.5 h-3.5 text-[#ff6b35]" /> : <Copy className="w-3.5 h-3.5" />}</button>
+          <span className="text-white/30" aria-hidden="true">·</span>
+          <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-[#ff6b35] transition-colors">Hire on Fiverr <ArrowUpRight className="w-3.5 h-3.5" /></a>
         </div>
       </div>
     </section>
   );
 };
+
 
 /* ================= Footer ================= */
 const Footer = () => (
@@ -1618,7 +1540,7 @@ function NotFoundPage() {
       <p className="font-mono text-sm tracking-widest text-white/60 mb-4">404 - PAGE NOT FOUND</p>
       <h1 className="text-4xl md:text-6xl font-bold mb-4">This page doesn&apos;t exist.</h1>
       <p className="text-white/60 max-w-md mb-8">The link you followed may be outdated, or the address may have a typo. The home page and all services are still here.</p>
-      <button onClick={() => navigateTo('/')} className="px-6 py-3 border border-white/35 hover:bg-white hover:text-black transition-colors font-mono text-sm tracking-wider">BACK TO HOME</button>
+      <button onClick={() => navigateTo('/')} className="px-6 py-3 border-2 border-white/35 hover:bg-white hover:text-black transition-colors font-mono text-sm tracking-wider">BACK TO HOME</button>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
         <a href="#services" className="text-white/60 hover:text-[#ff6b35] transition-colors">Services</a>
         <a href="#journal" className="text-white/60 hover:text-[#ff6b35] transition-colors">Journal</a>
