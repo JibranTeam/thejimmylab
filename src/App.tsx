@@ -1524,12 +1524,8 @@ const Footer = () => (
       </div>
       <div className="grid md:grid-cols-12 gap-10 mb-16">
         <div className="md:col-span-3">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-12 h-12 bg-[#ff6b35] rounded-lg shadow-layer-3 flex items-center justify-center"><Code2 className="w-7 h-7 text-white" /></div>
-            <span className="font-['Syne'] font-black text-xl tracking-[-0.05em] text-white">THE JIMMY LAB<span className="text-[#ff3c2f]">.</span></span>
-          </div>
+          <span className="font-['Syne'] font-black text-xl tracking-[-0.05em] text-white block mb-3">THE JIMMY LAB<span className="text-[#ff3c2f]">.</span></span>
           <p className="text-[#ff6b35] font-mono text-[11px] font-bold uppercase tracking-[0.22em] mb-5">Digital Experiences. Built Better.</p>
-          <p className="text-white/60 leading-relaxed mb-6">We design, build, and optimize digital experiences that help businesses, brands, and ideas move forward. Whether you need a new website, a custom web application, an immersive interactive experience, help improving an existing project, technical consulting, or training, we work closely with you to understand your goals and build a solution that fits your needs.</p>
           <div className="flex flex-wrap items-center gap-3">
             <a href="/coming-soon" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 text-sm text-white/80 hover:text-white hover:border-[#ff6b35] transition-colors"><span className="font-black leading-none">in</span> LinkedIn</a>
             <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white transition-colors" style={{ background: '#1dbf73' }}>Hire on Fiverr</a>
