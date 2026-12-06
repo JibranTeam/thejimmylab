@@ -1523,15 +1523,29 @@ const Footer = () => (
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-10 mb-16">
-        <div className="xl:col-span-3">
+        <div className="xl:col-span-4">
           <span className="font-['Syne'] font-black text-xl tracking-[-0.05em] text-white block mb-3">THE JIMMY LAB<span className="text-[#ff3c2f]">.</span></span>
           <p className="text-[#ff6b35] font-mono text-[11px] font-bold uppercase tracking-[0.22em] mb-5">Digital Experiences. Built Better.</p>
           <div className="flex flex-wrap items-center gap-3">
             <a href="/coming-soon" className="inline-flex items-center gap-2 px-4 py-2 rounded-none border border-white/25 text-sm text-white/80 hover:text-white hover:border-[#ff6b35] transition-colors"><span className="font-black leading-none">in</span> LinkedIn</a>
             <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-none text-sm font-semibold text-white transition-colors" style={{ background: '#1dbf73' }}>Hire on Fiverr</a>
           </div>
+          <div className="mt-8 border-t border-white/10 pt-6">
+            <span className="block w-8 h-[2px] bg-[#ff6b35] mb-4" aria-hidden="true" />
+            <h4 className="font-['Syne'] font-bold text-white mb-6">Get in Touch</h4>
+            <ul className="space-y-5">
+              <li>
+                <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Email</span>
+                <a href="mailto:thejimmylab@gmail.com" className="text-white hover:text-[#ff6b35] transition-colors">support@thejimmylab.com</a>
+              </li>
+              <li>
+                <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Book a Call</span>
+                <a href="https://cal.com/thejimmylab/15min" target="_blank" rel="noreferrer" className="text-white hover:text-[#ff6b35] transition-colors">15-min intro call <span aria-hidden="true">→</span></a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div className="xl:col-span-3">
+        <div className="xl:col-span-4">
           <span className="block w-8 h-[2px] bg-[#ff6b35] mb-4" aria-hidden="true" />
           <h4 className="font-['Syne'] font-bold text-white mb-6">Explore</h4>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
@@ -1566,24 +1580,6 @@ const Footer = () => (
                 <a href={'/services/' + s.slug} className="text-white/60 hover:text-[#ff6b35] transition-colors">{s.title}</a>
               </li>
             ))}
-          </ul>
-        </div>
-        <div className="md:col-span-2 xl:col-span-2 xl:text-right">
-          <span className="block w-8 h-[2px] bg-[#ff6b35] mb-4 xl:ml-auto" aria-hidden="true" />
-          <h4 className="font-['Syne'] font-bold text-white mb-6">Get in Touch</h4>
-          <ul className="space-y-5">
-            <li>
-              <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Email</span>
-              <a href="mailto:thejimmylab@gmail.com" className="text-xs text-white hover:text-[#ff6b35] transition-colors">support@thejimmylab.com</a>
-            </li>
-            <li>
-              <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Book a Call</span>
-              <a href="https://cal.com/thejimmylab/15min" target="_blank" rel="noreferrer" className="text-white hover:text-[#ff6b35] transition-colors">15-min intro call <span aria-hidden="true">→</span></a>
-            </li>
-            <li>
-              <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Freelance</span>
-              <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="text-white hover:text-[#ff6b35] transition-colors">Hire on Fiverr <span aria-hidden="true">→</span></a>
-            </li>
           </ul>
         </div>
       </div>
