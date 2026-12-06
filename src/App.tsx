@@ -1299,7 +1299,7 @@ const JournalSection = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mb-16">
           <div className="flex flex-col max-w-xl">
             <div className="flex items-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Journal</div></div>
-            <h2 className="font-['Syne'] text-3xl md:text-4xl lg:text-[42px] font-bold leading-[1.05] tracking-tight text-white mb-4">Perspectives on design &amp; <span className="gradient-text">engineering.</span></h2>
+            <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold leading-[1.05] tracking-tight text-white mb-4">Perspectives on design &amp; <span className="gradient-text">engineering.</span></h2>
             <p className="text-[15px] leading-relaxed text-white/60 max-w-[520px]">Stay updated with our research, notes, and technical findings on frontend performance and interactive motion.</p>
           </div>
           <a href="#journal" onClick={(e) => { e.preventDefault(); goToJournalPage(0); scrollToSectionCentered('journal', 'smooth'); }} className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-white/70 hover:text-[#ff6b35] transition-colors duration-300 shrink-0 group">Read All Articles<ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></a>
