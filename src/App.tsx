@@ -201,8 +201,13 @@ const Navigation = () => {
             { label: 'LEARN', href: '/services/consultation-training', sub: 'Web Development & Tech Training' },
           ] },
         ],
+        [
+          { heading: 'Our Products', links: [
+            { label: 'PRODUCTS', href: '#products', sub: 'Our Own Digital Products' },
+          ] },
+        ],
       ],
-      featured: { eyebrow: 'Four ways to work with us', title: 'From a full build to a single hour of guidance.', text: 'Pick the mode that fits your project, your team and your timeline.', cta: 'See modes', href: '#modes' },
+      featured: { eyebrow: 'Five ways to work with us', title: 'From a full build to a single hour of guidance.', text: 'Pick the mode that fits your project, your team and your timeline.', cta: 'See modes', href: '#modes' },
     },
   };
 
@@ -525,27 +530,33 @@ const Words = ({
   outlineLast?: boolean;
   as?: 'p' | 'h2';
 }) => {
-  const words = text.split(' ');
+  const lineWords = text.split('\n').map((line) => line.split(' ').filter((w) => w.length > 0));
+  const totalWords = lineWords.reduce((n, ws) => n + ws.length, 0);
   return (
     <Tag className={className}>
       <span className="sr-only">{aria}</span>
-      {words.map((w, i) => {
-        const last = i === words.length - 1;
-        return (
-          <span key={i} aria-hidden="true" className="inline-block whitespace-pre">
-            <motion.span
-              initial={homeEntrancesPlayed ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: '-12% 0px' }}
-              transition={{ delay: baseDelay + i * 0.05, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className={cn('inline-block [will-change:transform,opacity]', outlineLast && last && 'gradient-text')}
-            >
-              {w}
-            </motion.span>
-            {i < words.length - 1 ? ' ' : ''}
-          </span>
-        );
-      })}
+      {lineWords.map((words, li) => (
+        <span key={li} className="block">
+          {words.map((w, i) => {
+            const idx = lineWords.slice(0, li).reduce((n, ws) => n + ws.length, 0) + i;
+            const last = idx === totalWords - 1;
+            return (
+              <span key={i} aria-hidden="true" className="inline-block whitespace-pre">
+                <motion.span
+                  initial={homeEntrancesPlayed ? false : { opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, margin: '-12% 0px' }}
+                  transition={{ delay: baseDelay + idx * 0.05, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className={cn('inline-block [will-change:transform,opacity]', outlineLast && last && 'gradient-text')}
+                >
+                  {w}
+                </motion.span>
+                {i < words.length - 1 ? ' ' : ''}
+              </span>
+            );
+          })}
+        </span>
+      ))}
     </Tag>
   );
 };
@@ -627,6 +638,17 @@ const LearnArt = ({ active: _a = false, color = '#ff6b35' }: { active?: boolean;
   </svg>
 );
 
+const ProductsArt = ({ active: _a = false, color = '#ff6b35' }: { active?: boolean; color?: string }) => (
+  <svg viewBox="0 0 200 160" width="130" height="115" fill="none">
+    <ellipse cx="100" cy="140" rx="55" ry="9" fill={color} opacity="0.14" />
+    <path d="M60 62h80l-8 70a10 10 0 0 1-10 8H78a10 10 0 0 1-10-8l-8-70z" fill="#101c2e" stroke={color} strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M78 64v-8a22 22 0 0 1 44 0v8" stroke={color} strokeWidth="2.5" strokeLinecap="round" fill="none" />
+    <rect x="88" y="90" width="24" height="24" rx="5" fill={color} opacity="0.25" />
+    <rect x="88" y="90" width="24" height="8" rx="4" fill={color} opacity="0.45" />
+    <circle cx="142" cy="118" r="15" fill={color} /><path d="M136 118l4 4 8-8" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  </svg>
+);
+
 /* ================= MODES ================= */
 const ModesSection = () => {
   const modes = [
@@ -634,6 +656,7 @@ const ModesSection = () => {
     { n: '02', title: 'BUILD', subtitle: 'Engineering & Development', desc: 'Production-grade React, Next.js and TypeScript builds engineered to scale from day one.', color: '#38bdf8', rgb: '56,184,248', Art: BuildArt, link: '/services/web-development', cta: 'Explore Build' },
     { n: '03', title: '1 ON 1', subtitle: 'Technology & Project Consultancy', desc: 'Get focused 1-on-1 guidance to solve technical challenges, evaluate ideas, plan projects, or make smarter technology decisions.', color: '#06d6a0', rgb: '6,214,160', Art: ConsultArt, link: '/services/consultation-training', cta: 'Explore Consultancy' },
     { n: '04', title: 'LEARN', subtitle: 'Web Development & Tech Training', desc: 'Learn modern web development through practical projects, expert guidance and real-world workflows.', color: '#ffd166', rgb: '255,209,102', Art: LearnArt, link: '/services/consultation-training', cta: 'Explore Training' },
+    { n: '05', title: 'PRODUCTS', subtitle: 'Our Own Digital Products', desc: 'Shop our own products: Little Values for kids, Solrit for time audits, and Viva Interview Prep for voice practice.', color: '#a855f7', rgb: '168,85,247', Art: ProductsArt, link: '#products', cta: 'Explore Products' },
   ];
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -646,18 +669,18 @@ const ModesSection = () => {
   return (
     <section id="modes" className="relative w-full overflow-hidden bg-[#070f1a] py-20 lg:py-24 px-5">
       
-      <div className="relative z-[2] mx-auto w-full max-w-4xl px-4 text-center mb-8 md:mb-10">
+      <div className="relative z-[2] mx-auto w-full max-w-7xl px-4 text-center mb-8 md:mb-10">
         <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Modes</div></div>
         <Words
           as="h2"
-          aria="Design. Build. Consult. Learn."
-          text="Design. Build. Consult. Learn."
+          aria="Design. Build. Consult. Learn. Subscription."
+          text={"Design. Build. Consult.\nLearn. Subscription."}
           outlineLast
           className="text-white [font-size:clamp(3rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.02em] font-extrabold uppercase"
         />
         <Words
-          aria="Four ways we work, one partner across the whole journey, from first sketch to shipped product, and hands-on guidance after launch."
-          text="Four ways we work, one partner across the whole journey, from first sketch to shipped product, and hands-on guidance after launch."
+          aria="Five ways we work, one partner across the whole journey, from first sketch to shipped product, and hands-on guidance after launch."
+          text="Five ways we work, one partner across the whole journey, from first sketch to shipped product, and hands-on guidance after launch."
           baseDelay={0.35}
           className="mx-auto mt-7 max-w-[58ch] font-mono text-[12px] sm:text-[13px] font-light leading-[1.9] tracking-[0.08em] uppercase text-white/50"
         />
@@ -680,7 +703,7 @@ const ModesSection = () => {
                   zIndex: isActive ? 20 : 10 - abs, pointerEvents: abs > 1 ? 'none' : 'auto', transformStyle: 'preserve-3d',
                 }}>
                   <div className="flex flex-col items-center text-center">
-                    <h3 className="font-['Syne'] text-[34px] font-extrabold leading-none tracking-tight transition-all duration-500" style={isHovered ? { color: 'transparent', WebkitTextStroke: '1.8px ' + m.color, textShadow: '0 0 24px rgba(' + m.rgb + ',0.25)' } : { color: '#ffffff' }}>{m.title}</h3>
+                    <h3 className="font-['Syne'] text-[34px] font-extrabold leading-none tracking-tight transition-all duration-500" style={isHovered ? { color: m.color, textShadow: '0 0 24px rgba(' + m.rgb + ',0.25)' } : { color: '#ffffff' }}>{m.title}</h3>
                     <span className="mt-4 text-[11px] font-semibold tracking-[0.06em] rounded-full px-4 py-1.5" style={isHovered ? { color: m.color, background: 'rgba(' + m.rgb + ',0.12)', border: '1px solid rgba(' + m.rgb + ',0.4)' } : { color: 'rgba(255,255,255,0.70)', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.15)' }}>{m.subtitle}</span>
                   </div>
                   <div className="relative flex-1 flex items-center justify-center my-4">
