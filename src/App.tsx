@@ -1514,20 +1514,45 @@ const ConnectSection = () => {
 const Footer = () => (
   <footer className="relative bg-[#070f1a] border-t border-white/10 pt-20 pb-10">
     <div className="max-w-7xl mx-auto px-6">
-      <div className="grid md:grid-cols-4 gap-12 mb-16">
-        <div className="md:col-span-2">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-12 h-12 bg-[#ff6b35] rounded-lg shadow-layer-3 flex items-center justify-center"><Code2 className="w-7 h-7 text-white" /></div>
-            <span className="font-['Syne'] font-black text-xl tracking-[-0.05em] text-white">THE JIMMY LAB<span className="text-[#ff3c2f]">.</span></span>
-          </div>
-          <p className="text-[#ff6b35] font-mono text-[11px] font-bold uppercase tracking-[0.22em] mb-5">Digital Experiences. Built Better.</p>
-          <p className="text-white/60 leading-relaxed max-w-md mb-6">We design, build, and optimize digital experiences that help businesses, brands, and ideas move forward. Whether you need a new website, a custom web application, an immersive interactive experience, help improving an existing project, technical consulting, or training, we work closely with you to understand your goals and build a solution that fits your needs.</p>
+      <div className="rounded-[6px] border-2 border-white/25 bg-[rgba(7,11,14,0.72)] px-6 py-10 sm:px-12 sm:py-12 text-center mb-16">
+        <h3 className="font-['Syne'] text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05]">Have an idea? <span className="gradient-text">Let's build it.</span></h3>
+        <p className="text-white/60 mt-4 max-w-xl mx-auto leading-relaxed">From first sketch to shipped product, one team carries your project all the way.</p>
+        <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
+          <a href="#connect" className="btn-primary">Start a Project <span aria-hidden="true">→</span></a>
+          <a href="https://cal.com/thejimmylab/15min" target="_blank" rel="noreferrer" className="btn-ghost">Book a Call <span aria-hidden="true">→</span></a>
         </div>
-        <div>
-          <h4 className="font-['Syne'] font-bold text-white mb-6">Quick Links</h4>
-          <ul className="space-y-3">
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-10 mb-16">
+        <div className="xl:col-span-4">
+          <span className="font-['Syne'] font-black text-xl tracking-[-0.05em] text-white block mb-3">THE JIMMY LAB<span className="text-[#ff3c2f]">.</span></span>
+          <p className="text-[#ff6b35] font-mono text-[11px] font-bold uppercase tracking-[0.22em] mb-5">Digital Experiences. Built Better.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="/coming-soon" className="inline-flex items-center gap-2 px-4 py-2 rounded-none border border-white/25 text-sm text-white/80 hover:text-white hover:border-[#ff6b35] transition-colors"><span className="font-black leading-none">in</span> LinkedIn</a>
+            <a href="https://www.fiverr.com/jimmy3105" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-none text-sm font-semibold text-white transition-colors" style={{ background: '#1dbf73' }}>Hire on Fiverr</a>
+          </div>
+          <div className="mt-8 border-t border-white/10 pt-6">
+            <span className="block w-8 h-[2px] bg-[#ff6b35] mb-4" aria-hidden="true" />
+            <h4 className="font-['Syne'] font-bold text-white mb-6">Get in Touch</h4>
+            <ul className="space-y-5">
+              <li>
+                <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Email</span>
+                <a href="mailto:thejimmylab@gmail.com" className="text-white hover:text-[#ff6b35] transition-colors">support@thejimmylab.com</a>
+              </li>
+              <li>
+                <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Book a Call</span>
+                <a href="https://cal.com/thejimmylab/15min" target="_blank" rel="noreferrer" className="text-white hover:text-[#ff6b35] transition-colors">15-min intro call <span aria-hidden="true">→</span></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="xl:col-span-4">
+          <span className="block w-8 h-[2px] bg-[#ff6b35] mb-4" aria-hidden="true" />
+          <h4 className="font-['Syne'] font-bold text-white mb-6">Explore</h4>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
             {[
               { name: 'Home', href: '#home' },
+              { name: 'Modes', href: '#modes' },
+              { name: 'Products', href: '#products' },
               { name: 'About', href: '#about' },
               { name: 'Services', href: '#services' },
               { name: 'Pricing', href: '/pricing' },
@@ -1546,40 +1571,25 @@ const Footer = () => (
             ))}
           </ul>
         </div>
-        <div>
+        <div className="md:col-span-2 xl:col-span-4">
+          <span className="block w-8 h-[2px] bg-[#ff6b35] mb-4" aria-hidden="true" />
           <h4 className="font-['Syne'] font-bold text-white mb-6">Services</h4>
-          <ul className="space-y-3">
-            {[
-              { name: 'Web Design & UI/UX', href: '/services/ui-ux-design' },
-              { name: 'Full-Stack Development', href: '/services/web-development' },
-              { name: 'Animation & Creative', href: '/services/web-animation' },
-              { name: 'E-Commerce', href: '/services/e-commerce' },
-              { name: 'Mobile Apps', href: '/services/mobile-development' },
-              { name: 'AI Solutions', href: '/services/ai-solutions' },
-              { name: 'SEO & Optimization', href: '/services/seo-website-optimization' },
-              { name: 'Maintenance & Support', href: '/services/maintenance-support' },
-            ].map((service) => (
-              <li key={service.name}>
-                <a href={service.href} className="text-white/60 hover:text-[#ff6b35] transition-colors">{service.name}</a>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 leading-snug">
+            {serviceData.map((s) => (
+              <li key={s.slug}>
+                <a href={'/services/' + s.slug} className="text-white/60 hover:text-[#ff6b35] transition-colors">{s.title}</a>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <div className="pt-8 border-t border-white/10 mb-8">
-        <p className="text-white/60 text-sm leading-relaxed mt-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mr-3">Industries</span>
-          {industries.map((t, i) => (
-            <span key={t.slug}>
-              {i > 0 && <span className="text-white/30"> · </span>}
-              <a href={'/industries/' + t.slug} className="text-white/60 hover:text-[#ff6b35] transition-colors">{({ saas: 'SaaS', 'ecommerce-fashion': 'Fashion e-commerce', restaurants: 'Restaurants' } as Record<string, string>)[t.slug] || t.slug}</a>
-            </span>
-          ))}
-        </p>
+      <div className="overflow-hidden select-none mb-8" aria-hidden="true">
+        <div className="font-['Syne'] font-black text-center leading-none tracking-[-0.02em] whitespace-nowrap text-[clamp(2rem,8.5vw,7.5rem)]"><span className="gradient-text">THE JIMMY LAB</span><span className="text-[#ff6b35]">.</span></div>
       </div>
       <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-white/60 text-sm">© {new Date().getFullYear()} THE JIMMY LAB. All rights reserved.</p>
         <div className="flex gap-6 text-sm"><a href="/privacy" className="text-white/60 hover:text-white transition-colors">Privacy Policy</a><a href="/terms" className="text-white/60 hover:text-white transition-colors">Terms of Service</a></div>
+        <a href="#top" className="text-white/60 hover:text-[#ff6b35] transition-colors text-sm">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
