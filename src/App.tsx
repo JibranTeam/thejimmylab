@@ -652,7 +652,7 @@ const ModesSection = () => {
           aria="Design. Build. Consult. Learn."
           text="Design. Build. Consult. Learn."
           outlineLast
-          className="text-white [font-size:clamp(2.4rem,7vw,5.6rem)] leading-[0.98] tracking-[-0.02em] font-extrabold uppercase"
+          className="text-white [font-size:clamp(3rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.02em] font-extrabold uppercase"
         />
         <Words
           aria="Four ways we work, one partner across the whole journey, from first sketch to shipped product, and hands-on guidance after launch."
