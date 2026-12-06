@@ -1081,14 +1081,13 @@ const ProductsSection = () => {
     {
       name: 'Solrit',
       desc: 'The Time Audit App. Plan the day, track each hour, review the week.',
-      price: 'Free forever, Pro from $8 a month',
+      price: 'Pro from $8 a month',
       priceNote: '$12 a month if paid monthly',
       url: 'https://solrit.com/',
     },
     {
       name: 'Viva Interview Prep',
       desc: 'Voice interview practice that feels human. Talk, Prep, and mock Interview modes.',
-      price: 'Free to try',
       url: 'https://viva-interview-prep.vercel.app/talk',
     },
   ];
@@ -1109,10 +1108,12 @@ const ProductsSection = () => {
             >
               <h3 className="text-[20px] font-semibold tracking-[-0.01em] text-white leading-snug mb-3">{p.name}</h3>
               <p className="text-[14px] leading-[1.6] text-white/60 mb-4">{p.desc}</p>
-              <div className="mb-6">
-                <p className="text-[14px] font-semibold text-[#ff6b35]">{p.price}</p>
-                {p.priceNote && <p className="text-[12px] leading-[1.5] text-white/40 mt-1">{p.priceNote}</p>}
-              </div>
+              {p.price && (
+                <div className="mb-6">
+                  <p className="text-[14px] font-semibold text-[#ff6b35]">{p.price}</p>
+                  {p.priceNote && <p className="text-[12px] leading-[1.5] text-white/40 mt-1">{p.priceNote}</p>}
+                </div>
+              )}
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 text-[14px] font-semibold text-white hover:text-[#ff6b35] transition-colors">
                 <span>Visit product</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
