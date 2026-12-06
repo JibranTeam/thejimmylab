@@ -530,27 +530,33 @@ const Words = ({
   outlineLast?: boolean;
   as?: 'p' | 'h2';
 }) => {
-  const words = text.split(' ');
+  const lineWords = text.split('\n').map((line) => line.split(' ').filter((w) => w.length > 0));
+  const totalWords = lineWords.reduce((n, ws) => n + ws.length, 0);
   return (
     <Tag className={className}>
       <span className="sr-only">{aria}</span>
-      {words.map((w, i) => {
-        const last = i === words.length - 1;
-        return (
-          <span key={i} aria-hidden="true" className="inline-block whitespace-pre">
-            <motion.span
-              initial={homeEntrancesPlayed ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: '-12% 0px' }}
-              transition={{ delay: baseDelay + i * 0.05, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className={cn('inline-block [will-change:transform,opacity]', outlineLast && last && 'gradient-text')}
-            >
-              {w}
-            </motion.span>
-            {i < words.length - 1 ? ' ' : ''}
-          </span>
-        );
-      })}
+      {lineWords.map((words, li) => (
+        <span key={li} className="block">
+          {words.map((w, i) => {
+            const idx = lineWords.slice(0, li).reduce((n, ws) => n + ws.length, 0) + i;
+            const last = idx === totalWords - 1;
+            return (
+              <span key={i} aria-hidden="true" className="inline-block whitespace-pre">
+                <motion.span
+                  initial={homeEntrancesPlayed ? false : { opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, margin: '-12% 0px' }}
+                  transition={{ delay: baseDelay + idx * 0.05, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className={cn('inline-block [will-change:transform,opacity]', outlineLast && last && 'gradient-text')}
+                >
+                  {w}
+                </motion.span>
+                {i < words.length - 1 ? ' ' : ''}
+              </span>
+            );
+          })}
+        </span>
+      ))}
     </Tag>
   );
 };
@@ -663,12 +669,12 @@ const ModesSection = () => {
   return (
     <section id="modes" className="relative w-full overflow-hidden bg-[#070f1a] py-20 lg:py-24 px-5">
       
-      <div className="relative z-[2] mx-auto w-full max-w-4xl px-4 text-center mb-8 md:mb-10">
+      <div className="relative z-[2] mx-auto w-full max-w-7xl px-4 text-center mb-8 md:mb-10">
         <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Modes</div></div>
         <Words
           as="h2"
-          aria="Design. Build. Consult. Learn. Shop."
-          text="Design. Build. Consult. Learn. Shop."
+          aria="Design. Build. Consult. Learn. Subscription."
+          text={"Design. Build. Consult.\nLearn. Subscription."}
           outlineLast
           className="text-white [font-size:clamp(3rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.02em] font-extrabold uppercase"
         />
