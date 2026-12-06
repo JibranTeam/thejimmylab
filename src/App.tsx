@@ -1082,6 +1082,7 @@ const ProductsSection = () => {
       name: 'Solrit',
       desc: 'The Time Audit App. Plan the day, track each hour, review the week.',
       price: 'Free forever, Pro from $8 a month',
+      priceNote: '$12 a month if paid monthly',
       url: 'https://solrit.com/',
     },
     {
@@ -1096,8 +1097,8 @@ const ProductsSection = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Products</div></div>
-          <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-4">Products we built ourselves.</h2>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">Three products we designed, built and ship ourselves, alongside our client work.</p>
+          <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] text-white mb-4">Products we built.</h2>
+          <p className="text-white/60 text-lg max-w-2xl mx-auto">Three products we designed, built and ship, alongside our client work.</p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {products.map((p) => (
@@ -1108,7 +1109,10 @@ const ProductsSection = () => {
             >
               <h3 className="text-[20px] font-semibold tracking-[-0.01em] text-white leading-snug mb-3">{p.name}</h3>
               <p className="text-[14px] leading-[1.6] text-white/60 mb-4">{p.desc}</p>
-              <p className="text-[14px] font-semibold text-[#ff6b35] mb-6">{p.price}</p>
+              <div className="mb-6">
+                <p className="text-[14px] font-semibold text-[#ff6b35]">{p.price}</p>
+                {p.priceNote && <p className="text-[12px] leading-[1.5] text-white/40 mt-1">{p.priceNote}</p>}
+              </div>
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 text-[14px] font-semibold text-white hover:text-[#ff6b35] transition-colors">
                 <span>Visit product</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
