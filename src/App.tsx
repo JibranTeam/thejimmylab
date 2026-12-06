@@ -1574,7 +1574,7 @@ const Footer = () => (
           <ul className="space-y-5">
             <li>
               <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Email</span>
-              <a href="mailto:thejimmylab@gmail.com" className="text-white hover:text-[#ff6b35] transition-colors">support@thejimmylab.com</a>
+              <a href="mailto:thejimmylab@gmail.com" className="text-xs text-white hover:text-[#ff6b35] transition-colors">support@thejimmylab.com</a>
             </li>
             <li>
               <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mb-1">Book a Call</span>
