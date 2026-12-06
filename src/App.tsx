@@ -667,8 +667,8 @@ const ModesSection = () => {
         <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Modes</div></div>
         <Words
           as="h2"
-          aria="Design. Build. Consult. Learn."
-          text="Design. Build. Consult. Learn."
+          aria="Design. Build. Consult. Learn. Shop."
+          text="Design. Build. Consult. Learn. Shop."
           outlineLast
           className="text-white [font-size:clamp(3rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.02em] font-extrabold uppercase"
         />
