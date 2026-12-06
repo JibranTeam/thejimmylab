@@ -1591,32 +1591,6 @@ const Footer = () => (
           </ul>
         </div>
       </div>
-      <div className="pt-8 border-t border-white/10 mb-8">
-        <p className="text-white/60 text-sm leading-relaxed mt-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mr-3">Industries</span>
-          {industries.map((t, i) => (
-            <span key={t.slug}>
-              {i > 0 && <span className="text-white/30"> · </span>}
-              <a href={'/industries/' + t.slug} className="text-white/60 hover:text-[#ff6b35] transition-colors">{({ saas: 'SaaS', 'ecommerce-fashion': 'Fashion e-commerce', restaurants: 'Restaurants' } as Record<string, string>)[t.slug] || t.slug}</a>
-            </span>
-          ))}
-        </p>
-        <p className="text-white/60 text-sm leading-relaxed mt-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 mr-3">Where we work</span>
-          {[
-            { name: 'USA', href: '/locations/usa' },
-            { name: 'UK', href: '/locations/uk' },
-            { name: 'UAE', href: '/locations/uae' },
-            { name: 'Australia', href: '/locations/australia' },
-            { name: 'Canada', href: '/locations/canada' },
-          ].map((loc, i) => (
-            <span key={loc.href}>
-              {i > 0 && <span className="text-white/30"> · </span>}
-              <a href={loc.href} className="text-white/60 hover:text-[#ff6b35] transition-colors">{loc.name}</a>
-            </span>
-          ))}
-        </p>
-      </div>
       <div className="overflow-hidden select-none mb-8" aria-hidden="true">
         <div className="font-['Syne'] font-black text-center leading-none tracking-[-0.02em] whitespace-nowrap text-[clamp(2rem,8.5vw,7.5rem)]"><span className="gradient-text">THE JIMMY LAB</span><span className="text-[#ff6b35]">.</span></div>
       </div>
