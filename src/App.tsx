@@ -647,6 +647,7 @@ const ModesSection = () => {
     <section id="modes" className="relative w-full overflow-hidden bg-[#070f1a] py-20 lg:py-24 px-5">
       
       <div className="relative z-[2] mx-auto w-full max-w-4xl px-4 text-center mb-8 md:mb-10">
+        <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Modes</div></div>
         <Words
           as="h2"
           aria="Design. Build. Consult. Learn."
@@ -843,7 +844,8 @@ const CollaborationBandsSection = () => {
     <>
       <section className="bg-[#070f1a] border-y border-white/[0.04] py-12 overflow-hidden relative z-10 select-none">
         <div className="max-w-7xl mx-auto px-4 mb-8" aria-hidden="true">
-          <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.24em] text-white/60 text-center font-semibold">Our Tech Stack • Technologies We Master</p>
+          <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6"><span className="hidden sm:inline-block h-px w-10 bg-[#ff6b35]" aria-hidden="true" /><div className="inline-block px-4 sm:px-6 py-1.5 rounded-full border border-white/30 text-xs sm:text-sm font-semibold text-white tracking-widest uppercase backdrop-blur-sm bg-white/5">Our Tech Stack</div></div>
+          <h2 className="font-['Syne'] text-4xl md:text-5xl font-bold leading-[1.05] tracking-tight text-white text-center mb-4">Technologies We <span className="gradient-text">Master</span></h2>
           <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/60 text-center mt-2 hidden sm:block">Trusted by modern frameworks & cloud platforms</p>
         </div>
         <div className="w-full flex gap-12 overflow-hidden relative group/collab">
