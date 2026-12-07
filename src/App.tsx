@@ -738,10 +738,6 @@ const ModesSection = () => {
 /* ================= Partners ================= */
 const PartnersSection = () => {
   const partners = [
-    { name: 'Crowdstrike', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/23178347-be2b-4253-85cf-2df15aeb4018.png' },
-    { name: 'Klever Compliance', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/3ed41909-e982-4938-afa4-a544a8f35c63.png' },
-    { name: 'Kaseya', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/0cd737ff-5444-4427-a0a3-a34897787e5c.png' },
-    { name: 'YouAttest', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/f00ffc54-2da2-4aea-bef1-0d27ee5c4455.png' },
     { name: 'Primary Logo', src: 'https://cdn.prod.website-files.com/6856e1e5780dec13ef3b7493/68f08e79927c526114395142_Primary%20Logo%20-%20Horizontal%20white_00.webp', srcSet: 'https://cdn.prod.website-files.com/6856e1e5780dec13ef3b7493/68f08e79927c526114395142_Primary%20Logo%20-%20Horizontal%20white_00-p-500.png 500w, https://cdn.prod.website-files.com/6856e1e5780dec13ef3b7493/68f08e79927c526114395142_Primary%20Logo%20-%20Horizontal%20white_00.webp 1318w', sizes: '140px', isWhite: true },
     { name: 'MyPlateMaterials', src: 'https://www.myplatematerials.com/cdn/shop/files/happetite-main-logo.png?v=1779783876', srcSet: 'https://www.myplatematerials.com/cdn/shop/files/happetite-main-logo_small.png?v=1779783876 1x, https://www.myplatematerials.com/cdn/shop/files/happetite-main-logo.png?v=1779783876 2x' },
     { name: 'LED ITALY', src: 'https://leditaly.com/wp-content/uploads/2022/03/LedItaly_restyling_DEF-6-1.png.webp', srcSet: 'https://leditaly.com/wp-content/uploads/yootheme/cache/67/LedItaly_restyling_DEF-6-1-67b2cf1c.webp 200w', sizes: '(min-width: 200px) 200px', isWhite: true },
