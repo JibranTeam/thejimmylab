@@ -738,12 +738,8 @@ const ModesSection = () => {
 /* ================= Partners ================= */
 const PartnersSection = () => {
   const partners = [
-    { name: 'Microsoft Partner', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/5b1bbe70-c019-48c5-8cdf-3816142efd50.png' },
     { name: 'Crowdstrike', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/23178347-be2b-4253-85cf-2df15aeb4018.png' },
-    { name: 'AWS Partner Network', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/75a43c98-b13f-4ef3-9d59-d7af57cdf862.png' },
     { name: 'Klever Compliance', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/3ed41909-e982-4938-afa4-a544a8f35c63.png' },
-    { name: 'Google Cloud Partner', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/ac8ed2de-8833-4fd4-b622-e210f2ec0cad.png' },
-    { name: 'Apollo', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/f00497e3-3051-4946-bf27-f7aac6bd2d4a.png' },
     { name: 'Kaseya', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/0cd737ff-5444-4427-a0a3-a34897787e5c.png' },
     { name: 'YouAttest', src: 'https://vibe.filesafe.space/1782833602434895260/attachments/f00ffc54-2da2-4aea-bef1-0d27ee5c4455.png' },
     { name: 'Primary Logo', src: 'https://cdn.prod.website-files.com/6856e1e5780dec13ef3b7493/68f08e79927c526114395142_Primary%20Logo%20-%20Horizontal%20white_00.webp', srcSet: 'https://cdn.prod.website-files.com/6856e1e5780dec13ef3b7493/68f08e79927c526114395142_Primary%20Logo%20-%20Horizontal%20white_00-p-500.png 500w, https://cdn.prod.website-files.com/6856e1e5780dec13ef3b7493/68f08e79927c526114395142_Primary%20Logo%20-%20Horizontal%20white_00.webp 1318w', sizes: '140px', isWhite: true },
